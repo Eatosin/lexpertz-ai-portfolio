@@ -340,7 +340,8 @@ Pricing](/insights/enterprise-rag-pricing).
 - **Ignoring connector maintenance.** Every connector is an integration with rate limits,
   schema changes, and an owner. Count the owners before you count the connectors.
 - **Skipping deletion and retention.** An index that never forgets is a compliance
-  problem, not a feature.
+  problem, not a feature. Deletion is a pipeline; the [freshness and deletion
+  test](/insights/rag-freshness-deletion) covers the five copies and the SLOs.
 
 If the agent can act on what it retrieves, retrieval security is only half the surface.
 The [2026 Google agent threat map](/insights/google-ai-agent-security-threats) covers the

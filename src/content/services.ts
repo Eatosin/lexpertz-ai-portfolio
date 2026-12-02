@@ -35,7 +35,7 @@ The output is deliberately boring: a ranked list, each item with an owner and a 
   },
   {
     slug: "evidence-gated-rag",
-    relatedInsights: ["enterprise-rag-solutions", "enterprise-rag-pricing", "rag-permission-test"],
+    relatedInsights: ["enterprise-rag-solutions", "rag-freshness-deletion", "rag-permission-test"],
     title: "Evidence-Gated RAG",
     tagline: "Retrieval that cites, and refuses when it cannot.",
     summary:
@@ -87,7 +87,7 @@ Then we wire the identity, the tool surface, and the audit trail, so an incident
   },
   {
     slug: "assurance-retainer",
-    relatedInsights: ["enterprise-ai-benefits", "enterprise-rag-solutions", "google-ai-agent-security-threats"],
+    relatedInsights: ["enterprise-ai-benefits", "rag-freshness-deletion", "enterprise-rag-solutions"],
     title: "Assurance Retainer",
     tagline: "Keep the evidence current, not just the model.",
     summary:

@@ -367,6 +367,7 @@ Ask for the overage rate before the pilot, not after.
 - [Enterprise RAG solutions for knowledge management](/insights/enterprise-rag-solutions)
 - [The RAG Permission Test: Four Personas, One Leak](/insights/rag-permission-test)
 - [The RAG Permission Test Kit](/resources/rag-permission-test-kit)
+- [RAG freshness and deletion](/insights/rag-freshness-deletion)
 - [Enterprise AI benefits](/insights/enterprise-ai-benefits)
 - [Microsoft 365 Copilot pricing](https://www.microsoft.com/en-us/microsoft-365/copilot/enterprise)
 - [Microsoft Copilot Studio pricing](https://www.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-studio)
