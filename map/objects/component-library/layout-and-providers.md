@@ -18,11 +18,12 @@ Chrome and providers are mounted once at the root layout, so they must be safe o
 
 ## Shape
 
-- `layout/navbar.tsx` — fixed, turns `glass` past scrollY > 8; nav items from `src/lib/constants.ts:18`.
+- `layout/navbar.tsx` — fixed, turns `glass` past scrollY > 8; pins its token scope to dark while transparent over the dark homepage hero; nav items from `src/lib/constants.ts:18`.
+- `layout/theme-toggle.tsx` — three-way Light / Dark / System radio menu; 44px trigger and rows.
 - `layout/mobile-menu.tsx`, `layout/footer.tsx` — chrome.
-- `providers/ThemeProvider.tsx` — `next-themes` wrapper.
+- `providers/ThemeProvider.tsx` — `next-themes` wrapper with `defaultTheme="system"`, `lexpertz-theme` storage, and `ThemeColorSync` for the `theme-color` meta.
 - `providers/MotionProvider.tsx` — `LazyMotion strict` + `domMax` (`src/components/providers/MotionProvider.tsx:15`).
-- `blog/` — `author-card`, `share-row` for insight pages.
+- `blog/` — `author-card`, `share-row`, and `table-of-contents` for insight pages.
 - `forms/` — `form-field`, `error-message` used by `sections/contact-form.tsx`.
 
 Citations: `src/app/layout.tsx:5-9`
@@ -36,7 +37,7 @@ Citations: `src/app/layout.tsx:5-9`
 
 ## If you change this
 
-- **Hits:** adding a provider here loads it on every route; changing navbar height breaks the hero's `-mt-16` pull; changing nav data in `src/lib/constants.ts` changes desktop and mobile menus together.
+- **Hits:** adding a provider here loads it on every route; changing navbar height breaks the hero's `-mt-16` pull; changing nav data in `src/lib/constants.ts` changes desktop and mobile menus together; the navbar's `overDarkHero` condition is tied to the homepage path and its forced-dark hero.
 - **Does not hit:** page bodies, content modules, the sitemap.
 
 ## Surfaces

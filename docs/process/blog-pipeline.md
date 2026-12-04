@@ -54,13 +54,19 @@ in dev — treat dev as trusted.
 `src/lib/markdown.ts` compiles markdown to HTML at build time:
 
 ```
-remark-parse → remark-gfm → remark-rehype → rehype-slug → rehype-autolink-headings → rehype-stringify
+remark-parse → remark-gfm → remark-rehype → rehype-slug → rehype-autolink-headings → rehype-external-links → rehype-wrap-tables → rehype-figures → collect-toc → rehype-stringify
 ```
 
 - **GFM** — tables, strikethrough, task lists, autolinks.
 - **Heading slugs** — every `##` gets an `id`, so deep links work.
 - **Heading anchors** — headings are wrapped in anchor links for linking to a
   specific section.
+- **TOC outline** — the same pass collects `h2`/`h3` ids and text into
+  `headings`, and marks those headings `tabindex="-1"` so a TOC click can move
+  focus to the section. `renderMarkdown` returns `{ html, headings }`.
+- **Diagram dimensions** — local SVG figures get their intrinsic `width` and
+  `height` from `/public`, which reserves the aspect ratio and prevents lazy
+  image loads from shifting the headings a TOC just scrolled to.
 - **No raw HTML.** `remark-rehype` runs *without* `allowDangerousHtml`, so
   HTML written inside a post is stripped rather than injected. This is the
   primary safety guarantee for AI-generated content: a post cannot emit markup

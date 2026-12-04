@@ -20,7 +20,8 @@ Writing a post should not require touching code, so the file is the registration
 
 - Directory: `content/insights/*.md`; `POSTS_DIR` is resolved from `process.cwd()` (`src/lib/insights.ts:22`).
 - Frontmatter schema: `src/lib/insights.ts:28-42`; required fields plus optional `author`, `tags`, `coverImage`, `readingTimeMinutes`, `draft`, `slug`.
-- Loader: `getInsightPosts` (`:63`) and `getPublishedPosts` (`:112`), both wrapped in React `cache()`.
+- Loader: `getInsightPosts` and `getPublishedPosts`, both wrapped in React `cache()`.
+- Each post carries `html` and `headings`: the rendered body plus the `h2`/`h3` outline extracted in the same markdown pass. The detail page consumes `headings` directly, so there is no second parse.
 - Projection: `src/content/insights.ts:20` maps a post to `InsightSurface`; `getInsights` (`:33`) and the `getPublishedInsights` alias (`:39`) keep the old consumer surface.
 - Draft mode: `draft: true` renders in `next dev`, excluded from production builds and the sitemap.
 - Posts are read with `fs`, so the loader must run on the server; client sections receive posts as props (`src/app/page.tsx:19`).
@@ -36,7 +37,7 @@ Citations: `src/lib/insights.ts:28`
 
 ## If you change this
 
-- **Hits:** adding a required frontmatter field breaks every existing post until backfilled; changing `POSTS_DIR` breaks the build's file reads; removing `cache()` re-reads the directory per page and per `generateMetadata`.
+- **Hits:** adding a required frontmatter field breaks every existing post until backfilled; changing `POSTS_DIR` breaks the build's file reads; removing `cache()` re-reads the directory per page and per `generateMetadata`; a post with fewer than two headings renders no TOC.
 - **Does not hit:** `src/content/*` modules, UI primitives, design tokens.
 
 ## Surfaces

@@ -4,7 +4,15 @@
 
 @layer base {
   :root {
-    /* Light mode (fallback) */
+    /* Native UI (scrollbars, form controls, canvas) follows the active scheme.
+       next-themes overrides this inline; the base is the no-JS fallback. */
+    color-scheme: light dark;
+
+    /* Shared layout constants for the article table of contents. */
+    --header-height: 4rem;
+    --toc-bar-height: 2.75rem;
+
+    /* Light mode */
     --background: 0 0% 100%;
     --foreground: 222 47% 11%;
 
@@ -42,8 +50,10 @@
 
     --radius: 0.5rem;
 
-    /* Brand tokens */
-    --brand-cyan: 187 92% 43%;
+    /* Brand tokens. Light mode uses a darker cyan so cyan text and the TOC
+       indicator clear 4.5:1 on white; dark mode keeps the brighter brand
+       cyan (#06b6d4) for accents on the near-black canvas. */
+    --brand-cyan: 187 92% 28%;
     --brand-blue: 221 83% 53%;
     --brand-cyan-foreground: 0 0% 100%;
     --brand-blue-foreground: 0 0% 100%;
@@ -53,8 +63,8 @@
     --brand-gradient-to: 221 83% 45%;
 
     /* Glassmorphism */
-    --glass-bg: 0 0% 100% / 0.7;
-    --glass-border: 0 0% 100% / 0.05;
+    --glass-bg: 0 0% 100% / 0.88;
+    --glass-border: 240 10% 2% / 0.08;
   }
 
   .dark {
@@ -103,7 +113,7 @@
     --brand-gradient-to: 221 83% 45%;
 
     /* Glassmorphism */
-    --glass-bg: 240 10% 4% / 0.7;
+    --glass-bg: 240 10% 4% / 0.82;
     --glass-border: 0 0% 100% / 0.05;
   }
 }
@@ -132,6 +142,29 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /*
+   * Insight anchors must land below the fixed header and, below xl, below the
+   * sticky article TOC bar. Scoped to pages that actually render the TOC so
+   * other prose pages keep their normal anchor offset.
+   */
+  html:has([data-toc]) {
+    scroll-padding-top: calc(var(--header-height) + 2rem);
+  }
+
+  @media (max-width: 1279px) {
+    html:has([data-toc]) {
+      scroll-padding-top: calc(
+        var(--header-height) + var(--toc-bar-height) + 0.75rem
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   /* Display font for all headings, centralized in one place */
@@ -235,6 +268,21 @@
    * Type scale — the single source of hierarchy for the site.
    * Sizes/weights/tracking are documented in `src/lib/design-tokens.ts`.
    * ============================================================ */
+
+  /* Thin scrollbar for the article TOC rail. */
+  .toc-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border-strong)) transparent;
+  }
+
+  .toc-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .toc-scroll::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: hsl(var(--border-strong));
+  }
 
   /* Mono technical label (eyebrows, indexes, micro-headers) */
   .eyebrow {

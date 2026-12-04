@@ -36,8 +36,11 @@ const homeTitle =
   "Lexpertz AI — proof-first AI systems for RAG, agents, and audit";
 
 export const viewport: Viewport = {
-  themeColor: "#050506",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#050506" },
+  ],
+  colorScheme: "light dark",
 };
 
 export const metadata: Metadata = {

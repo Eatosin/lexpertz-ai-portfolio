@@ -18,10 +18,11 @@ Posts can be AI-generated, so the renderer must strip raw HTML rather than trust
 
 ## Shape
 
-- Pipeline: `remark` → `remark-gfm` → `remark-rehype` → `rehype-slug` → `rehype-autolink-headings` → `rehype-stringify` (`src/lib/markdown.ts:18-23`).
-- Local plugins: `rehypeExternalLinks` (`:35`), `rehypeWrapTables` (`:58`), `rehypeFigures` (`:86`).
-- `renderMarkdown` (`:151`) is async and returns an HTML string.
-- `estimateReadingTime` (`:186`) counts at 225 wpm, after stripping fenced and inline code (`:177`).
+- Pipeline: `remark` → `remark-gfm` → `remark-rehype` → `rehype-slug` → `rehype-autolink-headings` → `rehypeExternalLinks` → `rehypeWrapTables` → `rehypeFigures` → `collectToc` → `rehype-stringify`.
+- Local plugins: `rehypeExternalLinks`, `rehypeWrapTables`, `rehypeFigures` (which also reads local SVG dimensions), and `collectToc`.
+- `renderMarkdown` is async and returns `{ html, headings }`; `headings` feeds the article TOC and its anchors use the same `rehype-slug` ids.
+- `collectToc` handles `h2`/`h3`, skips empty labels, and sets `tabIndex = -1` on each target so a TOC click can focus the section.
+- `estimateReadingTime` counts at 225 wpm, after stripping fenced and inline code.
 
 Citations: `src/lib/markdown.ts:151`
 
@@ -30,18 +31,18 @@ Citations: `src/lib/markdown.ts:151`
 - **owns:** body → HTML, reading time
 - **owned-by:** [insight-posts](insight-posts.md) calls it from the loader
 - **joins:** `@tailwindcss/typography` styles the output; heading ids make deep links work
-- **looks-like-but-is-not:** this does not validate frontmatter (that is `src/lib/insights.ts:28`) and does not read files
+- **looks-like-but-is-not:** this does not validate frontmatter (that is `src/lib/insights.ts:28`); its only file reads are local SVG headers used to reserve image dimensions
 
 ## If you change this
 
-- **Hits:** adding `allowDangerousHtml` reverses the main safety guarantee; adding a remark plugin can change every post's output; changing the wpm constant changes every displayed reading time; removing `rehypeSlug` breaks anchor links.
+- **Hits:** adding `allowDangerousHtml` reverses the main safety guarantee; adding a remark plugin can change every post's output; changing the wpm constant changes every displayed reading time; removing `rehypeSlug` breaks anchor links and the TOC; changing the heading depth changes the TOC.
 - **Does not hit:** the post corpus, frontmatter, routes.
 
 ## Surfaces
 
 | Surface | Role |
 |---|---|
-| `/insights/[slug]` | renders the returned HTML |
+| `/insights/[slug]` | renders the returned HTML and the extracted TOC |
 | post cards | display the reading time |
 
 ## See

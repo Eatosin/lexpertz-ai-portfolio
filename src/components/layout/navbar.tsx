@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 
 import {
@@ -16,6 +17,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { MobileMenu } from "@/components/layout/mobile-menu";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useScroll } from "@/lib/hooks/use-scroll";
 import { primaryNav, siteConfig } from "@/lib/constants";
 import { services } from "@/content/services";
@@ -32,13 +34,19 @@ import { trackCTA } from "@/lib/analytics";
  */
 export function Navbar() {
   const scrollY = useScroll();
+  const pathname = usePathname();
   const isScrolled = scrollY > 8;
+  // The homepage hero is art-directed dark in both themes. While the header
+  // floats transparently over it, pin the header's token scope to dark so the
+  // nav labels and theme control stay legible for light-theme visitors.
+  const overDarkHero = pathname === "/" && !isScrolled;
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 h-16 transition-colors duration-300",
-        isScrolled ? "glass" : "bg-transparent"
+        "fixed inset-x-0 top-0 z-50 h-16 text-foreground transition-colors duration-300",
+        overDarkHero && "dark",
+        isScrolled ? "glass backdrop-blur-md" : "bg-transparent"
       )}
     >
       <Container className="flex h-full items-center justify-between">
@@ -117,6 +125,7 @@ export function Navbar() {
             the hero's own CTAs are a scroll commitment, so this is the only
             conversion action above the fold on mobile. */}
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Button asChild variant="brand" size="sm" className="h-11 px-3 sm:px-4">
             <Link href="/contact" onClick={() => trackCTA("navbar_cta", "/contact")}>
               Book a call

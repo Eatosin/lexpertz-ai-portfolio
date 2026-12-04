@@ -7,7 +7,12 @@ import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/motion";
-import { AuthorCard, InlineCapture, ShareRow } from "@/components/blog";
+import {
+  AuthorCard,
+  InlineCapture,
+  ShareRow,
+  TableOfContents,
+} from "@/components/blog";
 import { getPostBySlug, getPublishedPosts } from "@/lib/insights";
 import { siteConfig } from "@/lib/constants";
 
@@ -126,121 +131,127 @@ export default async function InsightDetailPage({ params }: PageProps) {
         would leave the entire article at `opacity: 0`. Keeping the body static
         also keeps the LCP text and cover image out from behind JS.
       */}
-      <article className="mx-auto max-w-3xl">
-        <FadeIn>
-          <header>
-            <Badge variant="outline" className="mb-4 w-fit">
-              {post.category}
-            </Badge>
-            <h1 className="heading-page">{post.title}</h1>
-            <p className="mt-3 text-xl text-muted-foreground">{post.summary}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-              <Link
-                href="/about"
-                className="transition-colors [@media(hover:hover)]:hover:text-foreground"
-                aria-label={`About ${post.author}`}
-              >
-                {post.author}
-              </Link>
-              <span>·</span>
-              <time dateTime={post.publishedAt}>
-                {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
-              <span>·</span>
-              <span>{post.readingTimeMinutes} min read</span>
-            </div>
-          </header>
-        </FadeIn>
+      <article>
+        <div className="mx-auto max-w-3xl">
+          <FadeIn>
+            <header>
+              <Badge variant="outline" className="mb-4 w-fit">
+                {post.category}
+              </Badge>
+              <h1 className="heading-page">{post.title}</h1>
+              <p className="mt-3 text-xl text-muted-foreground">{post.summary}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                <Link
+                  href="/about"
+                  className="transition-colors [@media(hover:hover)]:hover:text-foreground"
+                  aria-label={`About ${post.author}`}
+                >
+                  {post.author}
+                </Link>
+                <span>·</span>
+                <time dateTime={post.publishedAt}>
+                  {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </time>
+                <span>·</span>
+                <span>{post.readingTimeMinutes} min read</span>
+              </div>
+            </header>
+          </FadeIn>
 
-        {post.coverImage ? (
-          <Image
-            src={post.coverImage}
-            alt={`${post.title} — cover illustration`}
-            width={1200}
-            height={630}
-            priority
-            className="mt-10 w-full rounded-lg border border-border bg-card"
-          />
-        ) : null}
+          {post.coverImage ? (
+            <Image
+              src={post.coverImage}
+              alt={`${post.title} — cover illustration`}
+              width={1200}
+              height={630}
+              priority
+              className="mt-10 w-full rounded-lg border border-border bg-card"
+            />
+          ) : null}
+        </div>
 
         {/*
           Body is compiled from trusted local markdown at build time. The
           `remark-rehype` step runs without `allowDangerousHtml`, so raw HTML in
           a post is stripped rather than rendered — see `@/lib/markdown`.
         */}
-        <div
-          className="prose prose-neutral mt-10 max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-tight prose-a:text-brand-cyan prose-pre:bg-muted prose-code:before:content-none prose-code:after:content-none"
-          dangerouslySetInnerHTML={{ __html: post.html }}
-        />
-
-        <InlineCapture
-          variant={
-            post.tags?.some((tag) =>
-              ["rag", "enterprise-search", "knowledge-management"].includes(tag)
-            )
-              ? "rag"
-              : "newsletter"
-          }
-        />
-        {post.tags && post.tags.length > 0 ? (
-          <div className="mt-12 flex flex-wrap gap-2">
-            {post.tags.map((tag) => (
-              <Badge key={tag} variant="secondary">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        ) : null}
-
-        <FadeIn className="mt-10 border-t border-border pt-8">
-          <ShareRow
-            title={post.title}
-            url={url}
-            via={siteConfig.xHandle}
+        <TableOfContents headings={post.headings}>
+          <div
+            className="prose prose-neutral max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-tight prose-a:text-brand-cyan prose-pre:bg-muted prose-code:before:content-none prose-code:after:content-none"
+            dangerouslySetInnerHTML={{ __html: post.html }}
           />
-        </FadeIn>
+        </TableOfContents>
 
-        <AuthorCard className="mt-8" />
+        <div className="mx-auto max-w-3xl">
+          <InlineCapture
+            variant={
+              post.tags?.some((tag) =>
+                ["rag", "enterprise-search", "knowledge-management"].includes(tag)
+              )
+                ? "rag"
+                : "newsletter"
+            }
+          />
+          {post.tags && post.tags.length > 0 ? (
+            <div className="mt-12 flex flex-wrap gap-2">
+              {post.tags.map((tag) => (
+                <Badge key={tag} variant="secondary">
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          ) : null}
 
-        {(newer || older) ? (
-          <nav
-            aria-label="Adjacent insights"
-            className="mt-12 grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
-          >
-            {older ? (
-              <Link
-                href={`/insights/${older.slug}`}
-                className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-brand-cyan/40"
-              >
-                <span className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Previous
-                </span>
-                <span className="mt-1 block font-medium">{older.title}</span>
-              </Link>
-            ) : (
-              <span />
-            )}
-            {newer && (
-              <Link
-                href={`/insights/${newer.slug}`}
-                className="rounded-lg border border-border bg-card p-4 text-right transition-colors hover:border-brand-cyan/40"
-              >
-                <span className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Next
-                </span>
-                <span className="mt-1 block font-medium">{newer.title}</span>
-              </Link>
-            )}
-          </nav>
-        ) : null}
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button asChild variant="outline" size="lg">
-            <Link href="/insights">All insights</Link>
-          </Button>
+          <FadeIn className="mt-10 border-t border-border pt-8">
+            <ShareRow
+              title={post.title}
+              url={url}
+              via={siteConfig.xHandle}
+            />
+          </FadeIn>
+
+          <AuthorCard className="mt-8" />
+
+          {(newer || older) ? (
+            <nav
+              aria-label="Adjacent insights"
+              className="mt-12 grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
+            >
+              {older ? (
+                <Link
+                  href={`/insights/${older.slug}`}
+                  className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-brand-cyan/40"
+                >
+                  <span className="text-xs uppercase tracking-wide text-muted-foreground">
+                    Previous
+                  </span>
+                  <span className="mt-1 block font-medium">{older.title}</span>
+                </Link>
+              ) : (
+                <span />
+              )}
+              {newer && (
+                <Link
+                  href={`/insights/${newer.slug}`}
+                  className="rounded-lg border border-border bg-card p-4 text-right transition-colors hover:border-brand-cyan/40"
+                >
+                  <span className="text-xs uppercase tracking-wide text-muted-foreground">
+                    Next
+                  </span>
+                  <span className="mt-1 block font-medium">{newer.title}</span>
+                </Link>
+              )}
+            </nav>
+          ) : null}
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button asChild variant="outline" size="lg">
+              <Link href="/insights">All insights</Link>
+            </Button>
+          </div>
         </div>
       </article>
     </Container>

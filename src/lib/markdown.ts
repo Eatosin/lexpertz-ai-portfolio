@@ -15,6 +15,9 @@
  * AI-generated content: a post cannot inject markup the renderer didn't build.
  */
 
+import fs from "node:fs";
+import path from "node:path";
+
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
@@ -22,7 +25,14 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeStringify from "rehype-stringify";
 import { visit, SKIP } from "unist-util-visit";
-import type { Root, Element } from "hast";
+import type { Root, Element, Nodes } from "hast";
+
+/** One entry in the generated table of contents. */
+export type TocHeading = {
+  id: string;
+  text: string;
+  level: 2 | 3;
+};
 
 /**
  * Open outbound links in a new tab with `rel="noopener noreferrer"`.
@@ -76,6 +86,43 @@ function rehypeWrapTables() {
 }
 
 /**
+ * Read an SVG's intrinsic dimensions from `/public`.
+ *
+ * Markdown images carry no width/height, so a lazy-loaded diagram starts at
+ * zero height and pushes every heading below it when it loads. That is a CLS
+ * source in normal reading and a real navigation bug for the TOC: a smooth
+ * scroll can land hundreds of pixels above a heading that shifted mid-flight.
+ * Reserving the aspect ratio fixes both.
+ */
+function readSvgDimensions(src: unknown): { width: number; height: number } | null {
+  if (typeof src !== "string" || !src.startsWith("/") || !src.endsWith(".svg")) {
+    return null;
+  }
+
+  try {
+    const file = fs
+      .readFileSync(path.join(process.cwd(), "public", src), "utf8")
+      .slice(0, 2_000);
+
+    const width = file.match(/\bwidth="(\d+)"/)?.[1];
+    const height = file.match(/\bheight="(\d+)"/)?.[1];
+    if (width && height) {
+      return { width: Number(width), height: Number(height) };
+    }
+
+    const viewBox = file.match(/\bviewBox="0 0 (\d+) (\d+)"/);
+    if (viewBox) {
+      return { width: Number(viewBox[1]), height: Number(viewBox[2]) };
+    }
+  } catch {
+    // Missing or unreadable asset: leave the image without dimensions rather
+    // than failing the build for a cosmetic concern.
+  }
+
+  return null;
+}
+
+/**
  * Wrap body images in a figure with an optional caption.
  *
  * Markdown image titles become captions: `![alt](/x.svg "Figure 1 — ...")`.
@@ -94,10 +141,15 @@ function rehypeFigures() {
       const caption =
         typeof title === "string" && title.trim().length > 0 ? title : undefined;
 
+      const dimensions = readSvgDimensions(node.properties?.src);
+
       node.properties = {
         ...node.properties,
         loading: "lazy",
         decoding: "async",
+        ...(dimensions
+          ? { width: dimensions.width, height: dimensions.height }
+          : {}),
       };
       delete node.properties.title;
 
@@ -146,9 +198,55 @@ function rehypeFigures() {
 }
 
 /**
- * Render a markdown body to sanitized HTML.
+ * Recursively flatten a HAST node to its text content.
+ *
+ * Used for TOC labels after `rehype-autolink-headings` has wrapped the heading
+ * children in an anchor. The wrapper contributes no text of its own, so this
+ * yields the same string the reader sees.
  */
-export async function renderMarkdown(markdown: string): Promise<string> {
+function hastText(node: Nodes): string {
+  if (node.type === "text") return node.value;
+  if ("children" in node) return node.children.map(hastText).join("");
+  return "";
+}
+
+/**
+ * Render a markdown body to sanitized HTML.
+ *
+ * Also returns the heading outline in document order. Extracting it here —
+ * after `rehype-slug` has assigned the IDs — keeps the TOC and the anchor links
+ * on exactly the same IDs without parsing the markdown a second time or
+ * shipping a client-side parser.
+ */
+export async function renderMarkdown(
+  markdown: string,
+): Promise<{ html: string; headings: TocHeading[] }> {
+  let headings: TocHeading[] = [];
+
+  const collectToc = () => (tree: Root) => {
+    headings = [];
+
+    visit(tree, "element", (node: Element) => {
+      if (node.tagName !== "h2" && node.tagName !== "h3") return;
+
+      const id = node.properties?.id;
+      if (typeof id !== "string" || id.length === 0) return;
+
+      const text = hastText(node).replace(/\s+/g, " ").trim();
+      if (!text) return;
+
+      // Scrollspy targets need to be programmatically focusable so a TOC
+      // click can move the reading position without adding a tab stop.
+      node.properties.tabIndex = -1;
+
+      headings.push({
+        id,
+        text,
+        level: node.tagName === "h2" ? 2 : 3,
+      });
+    });
+  };
+
   const file = await remark()
     .use(remarkGfm)
     .use(remarkRehype)
@@ -162,10 +260,11 @@ export async function renderMarkdown(markdown: string): Promise<string> {
     .use(rehypeExternalLinks)
     .use(rehypeWrapTables)
     .use(rehypeFigures)
+    .use(collectToc)
     .use(rehypeStringify)
     .process(markdown);
 
-  return String(file);
+  return { html: String(file), headings };
 }
 
 /**

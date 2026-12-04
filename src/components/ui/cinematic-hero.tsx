@@ -202,7 +202,9 @@ export function CinematicHero({
     <div
       ref={containerRef}
       className={cn(
-        "cinematic-hero relative flex h-svh w-full items-center justify-center overflow-hidden bg-background text-foreground",
+        // The cinematic scene is art-directed dark. Pin it to the dark token
+        // set so a light page theme cannot wash out its text or card.
+        "cinematic-hero dark relative flex h-svh w-full items-center justify-center overflow-hidden bg-background text-foreground",
         className
       )}
       style={{ perspective: "1500px" }}

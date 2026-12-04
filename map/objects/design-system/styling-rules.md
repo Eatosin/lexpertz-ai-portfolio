@@ -22,6 +22,8 @@ Tailwind's utility classes are already the styling API; the extra rules exist to
 - Semantic color classes come from `tailwind.config.ts:14`; brand classes from the brand tokens.
 - Typography: Space Grotesk display, Geist Sans body, Geist Mono labels, all via `font-display` / `font-sans` / `font-mono` (`tailwind.config.ts:79-85`).
 - Prose styling for posts is `@tailwindcss/typography` wired to the same tokens (`src/app/(marketing)/insights/[slug]/page.tsx`).
+- TOC styling: `.toc-scroll` owns the thin scrollbar; `html:has([data-toc])` sets the anchor offset for the fixed header and, below 1280px, the sticky TOC bar.
+- Theme: `:root` holds the light tokens and `color-scheme: light dark`; `.dark` overrides the palette and native scheme. `layout/navbar.tsx` pins a `dark` scope while transparent over the homepage hero.
 - Motion gating: `prefers-reduced-motion` via `useReducedMotion`; CSS transitions are gated in `globals.css`.
 
 Citations: `src/app/globals.css:212`

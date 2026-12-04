@@ -16,7 +16,11 @@ import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 
-import { estimateReadingTime, renderMarkdown } from "@/lib/markdown";
+import {
+  estimateReadingTime,
+  renderMarkdown,
+  type TocHeading,
+} from "@/lib/markdown";
 import type { InsightSurface } from "@/content/types";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "insights");
@@ -44,6 +48,8 @@ const frontmatterSchema = z.object({
 export type InsightPost = InsightSurface & {
   /** Rendered HTML body, ready for display. */
   html: string;
+  /** H2/H3 outline extracted from the rendered body, in document order. */
+  headings: TocHeading[];
   draft: boolean;
 };
 
@@ -87,6 +93,8 @@ export const getInsightPosts = cache(async (): Promise<InsightPost[]> => {
 
         const fm = parsed.data;
 
+        const rendered = await renderMarkdown(content);
+
         return {
           slug: fm.slug ?? slugFromFilename(filename),
           title: fm.title,
@@ -99,7 +107,8 @@ export const getInsightPosts = cache(async (): Promise<InsightPost[]> => {
           draft: fm.draft,
           readingTimeMinutes:
             fm.readingTimeMinutes ?? estimateReadingTime(content),
-          html: await renderMarkdown(content),
+          html: rendered.html,
+          headings: rendered.headings,
         };
       }),
   );

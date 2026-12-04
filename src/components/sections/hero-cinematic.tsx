@@ -84,7 +84,7 @@ function StaticCinematicHero() {
   return (
     <section
       aria-label="Hero"
-      className="cinematic-hero relative isolate overflow-hidden bg-brand-glow py-24 lg:py-32"
+      className="cinematic-hero dark relative isolate overflow-hidden bg-brand-glow py-24 lg:py-32"
     >
       <BrandGlowMesh />
       <div className="bg-grid-theme absolute inset-0 z-0 pointer-events-none opacity-50" aria-hidden="true" />

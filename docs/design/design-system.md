@@ -61,6 +61,28 @@ gradient text) and the existing scenes by construction.
 semantically (contact-form confirmation). Homepage metrics stay cyan to
 preserve single-accent restraint.
 
+## Theme control
+
+Theme is a three-way choice: **Light**, **Dark**, and **System**. System is the
+default, so a first visit follows the OS; the explicit options persist as the
+visitor's override. `next-themes` applies the `.dark` class before paint and
+stores the choice under `lexpertz-theme`.
+
+The control is a 44px icon button in the navbar (Sun / Moon / Monitor) that
+opens a radio menu labelled "Theme". Every option is a 44px row. The resolved
+theme drives `color-scheme` for native scrollbars and form controls, and a
+small client effect keeps `<meta name="theme-color">` in sync with the resolved
+background.
+
+Light mode uses a darker cyan (`187 92% 28%`) than the dark-mode brand cyan
+(`#06b6d4`) so links, eyebrows, and the TOC indicator clear 4.5:1 on white.
+
+The cinematic homepage hero is art-directed dark. It carries its own `dark`
+token scope so a light page theme cannot wash out the scene; while the navbar
+floats transparently over that hero, the header also pins itself to the dark
+token set and switches back to the page theme once it gains its glass
+background.
+
 ## Hero (cinematic)
 
 `CinematicHero` (`src/components/ui/cinematic-hero.tsx`) drives the
@@ -94,7 +116,8 @@ Pass a stable `gradientId` when more than one chart mounts.
   families per-page.
 - Metric values and section indexes are mono (`font-mono`), uppercase labels
   use `.eyebrow`.
-- Light mode exists as a fallback only; tokens remain functional, not tuned.
+- Light mode is a supported user choice, not just a fallback. Keep new surfaces
+  readable in both themes and verify both at ~375px and ≥1280px.
 - Reduced motion: global CSS kill-switch + JS gates (3D canvas,
   counters, tilt) — unchanged by this system. The cinematic hero provides
   a static poster fallback automatically.

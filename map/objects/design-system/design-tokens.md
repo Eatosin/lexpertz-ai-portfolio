@@ -19,7 +19,7 @@ A token has to work in three places: a CSS class, a Tailwind theme key, and a ch
 ## Shape
 
 - Light values on `:root`, dark values under `.dark`, both in `src/app/globals.css:5-104`.
-- Brand tokens are separate from shadcn semantic tokens: `--brand-cyan` `187 92% 43%` (`#06b6d4`) and `--brand-blue` (`src/app/globals.css:46-49,94-97`).
+- Brand tokens are separate from shadcn semantic tokens: `--brand-cyan` is `187 92% 43%` (`#06b6d4`) in dark and `187 92% 28%` in light so cyan text clears 4.5:1 on white; `--brand-blue` is shared.
 - Tailwind maps each variable: `tailwind.config.ts:14-60`; fonts at `tailwind.config.ts:79-85`.
 - TS mirror: `colors` (`src/lib/design-tokens.ts:43`), `gradients` (`:77`), `spacing` (`:86`), `radii` (`:97`), `breakpoints` (`:106`), `typography` (`:127`).
 - `MotionProvider` and charts read the TS mirror, not CSS.
