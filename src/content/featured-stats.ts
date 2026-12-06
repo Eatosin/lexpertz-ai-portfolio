@@ -25,7 +25,7 @@ export const featuredStats = {
   stats: [
     { label: "p95 Retrieval Latency", value: "0.9s" },
     { label: "Sources Cited per Answer", value: "4" },
-    { label: "Citation granularity", value: "Line-level" },
+    { label: "Citation granularity", value: "Line" },
     { label: "Uptime Guarantee", value: "99.9%" },
   ] satisfies FeaturedStat[],
   chart: [

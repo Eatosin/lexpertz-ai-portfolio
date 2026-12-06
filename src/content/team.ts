@@ -5,7 +5,7 @@ export const team: TeamMemberSurface[] = [
     slug: "owadokun-tosin-tobi",
     name: "Owadokun Tosin Tobi",
     role: "Founder & Lead AI Engineer",
-    bio: "I studied physics and now build production AI systems. Most of my work is making model output checkable: deterministic LangGraph agents, drift detection tuned to each feature, and retrieval pipelines that cite their sources. Open-source projects include NewsAgent Pro, Spectre, PolyMind, and Sentinel. I write the system, then hand over the tests that keep it honest.",
+    bio: "I'm an open-source contributor and the maintainer of dshify, a published CLI and its DSH plugin for agent-harness migration. My Gemini 2.0 thinking patch was merged into Google's LangExtract through PR #553, with co-author credit. I do rigorous AI engineering at the harness layer: MCP servers and tool surfaces, agent architecture, filesystem and folder semantics, and the evaluation harnesses that make a base model perform at its best.",
     avatar: "/founder.jpg",
     socials: {
       github: "https://github.com/Eatosin",

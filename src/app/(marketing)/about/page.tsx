@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Atom, ShieldCheck, Workflow } from "lucide-react";
+import { Layers, ShieldCheck, Workflow } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -23,7 +23,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
-  description: `${siteConfig.founderName} builds evidence-gated RAG systems, agent authority models, and evaluation harnesses for regulated work.`,
+  description: "Open-source contributor and dshify maintainer. AI engineering at the agent-harness layer: MCP, agent architecture, and evaluation.",
   path: "/about",
   image: {
     url: "/founder.jpg",
@@ -45,7 +45,7 @@ const PROOF_STATS = [
   },
   {
     label: "Citation granularity",
-    value: "Line-level",
+    value: "Line",
   },
   {
     label: "Uptime Guarantee",
@@ -53,22 +53,22 @@ const PROOF_STATS = [
   },
 ];
 
-/** Tenet tiles — claims extracted verbatim from the mission paragraph. */
+/** Tenet tiles — claims from the mission paragraph. */
 const TENETS = [
   {
     icon: ShieldCheck,
     title: "Verifiable",
-    body: "Every system I ship is measured against RAGAS telemetry. A prosecutor node sends the draft back until faithfulness clears 90%.",
+    body: "Evaluation harnesses, golden sets, and faithfulness gates that produce evidence, not a dashboard.",
   },
   {
-    icon: Atom,
-    title: "Physics-Informed",
-    body: "Drift thresholds come from each feature's own variance, not a global cutoff.",
+    icon: Layers,
+    title: "Harness Engineering",
+    body: "MCP servers, tool surfaces, agent architecture, and filesystem semantics designed as one system.",
   },
   {
     icon: Workflow,
     title: "Self-Correcting",
-    body: "Deterministic LangGraph systems with adversarial verification. A failed check triggers a retry, not a confident guess.",
+    body: "Agent architecture, MCP tool surfaces, and adversarial checks that turn a failed eval into a retry, not a guess.",
   },
 ];
 
@@ -129,6 +129,26 @@ export default function AboutPage() {
           />
         </div>
 
+        <p className="mt-4 flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-1 text-sm leading-6 text-muted-foreground">
+          <span>Open source:</span>
+          <a
+            href="https://github.com/google/langextract/pull/553"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brand-cyan underline underline-offset-4"
+          >
+            Google LangExtract patch
+          </a>
+          <a
+            href="https://www.npmjs.com/package/@eatosin/dshify"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brand-cyan underline underline-offset-4"
+          >
+            dshify on npm
+          </a>
+        </p>
+
         <FadeIn className="mt-14">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {PROOF_STATS.map((stat) => (
@@ -138,13 +158,14 @@ export default function AboutPage() {
         </FadeIn>
 
         <Section id="mission" className="mx-auto max-w-3xl">
-          <h2 className="heading-section">Physics-Informed Intelligence</h2>
+          <h2 className="heading-section">Engineering at the harness layer</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Lexpertz exists because language models still invent facts, drift
-            after a data change, and fail without telling anyone. I build
-            systems that check their own output: deterministic LangGraph
-            agents, drift detection tuned to each feature, and retrieval that
-            cites the sentence it used.
+            Lexpertz AI exists because a model is only as good as the system
+            around it. Most of that system is unglamorous: MCP servers and tool
+            surfaces, agent architecture, filesystem and folder semantics, and
+            the eval harnesses that catch regressions before a release does.
+            Get those right and the base model performs at its best. Get them
+            wrong and no model upgrade saves you.
           </p>
 
           <StaggerContainer className="mt-8 grid gap-4 md:grid-cols-3">
