@@ -39,10 +39,10 @@ The output is deliberately boring: a ranked list, each item with an owner and a 
     title: "Evidence-Gated RAG",
     tagline: "Retrieval that cites, and refuses when it cannot.",
     summary:
-      "A retrieval pipeline built around verification rather than vibes: hybrid search, line-level citations, and a faithfulness gate that blocks answers below threshold. Ships with the harness that keeps it honest.",
+      "A retrieval pipeline built around verification: hybrid search, line-level citations, and a faithfulness gate that blocks answers below threshold. Ships with the harness that keeps it honest.",
     icon: "Search",
     durationWeeks: 8,
-    engagement: "6–10 weeks, fixed scope",
+    engagement: "6 to 10 weeks, fixed scope",
     forWhom:
       "Document-heavy teams where a plausible answer is not good enough: policy, claims, filings, contracts, KYC.",
     investment:
@@ -65,10 +65,10 @@ You keep the harness. The system is handed over with the tests that prove it sti
     title: "Agent Authority & Integration",
     tagline: "An agent that can act is an identity, not a prompt.",
     summary:
-      "Multi-agent systems with a defined authority model: what each agent may observe, recommend, and change; a scoped identity per agent; and every action logged as a security event.",
+      "Multi-agent systems with a defined authority model. Each agent gets a scoped identity, a named set of actions it may take, and an audit trail in your SIEM.",
     icon: "Workflow",
     durationWeeks: 8,
-    engagement: "6–10 weeks, fixed scope",
+    engagement: "6 to 10 weeks, fixed scope",
     forWhom:
       "Teams putting an agent near money, tickets, infrastructure, or customer data.",
     investment:
@@ -89,9 +89,9 @@ Then we wire the identity, the tool surface, and the audit trail, so an incident
     slug: "assurance-retainer",
     relatedInsights: ["enterprise-ai-benefits", "rag-freshness-deletion", "enterprise-rag-solutions"],
     title: "Assurance Retainer",
-    tagline: "Keep the evidence current, not just the model.",
+    tagline: "Keep the evidence as current as the model.",
     summary:
-      "Ongoing evaluation, drift monitoring, and quarterly audit packs for systems already in production. The deliverable is a standing answer to “how do you know it still works”.",
+      "Ongoing evaluation, drift monitoring, and quarterly audit packs for systems already in production, so you always have an answer to the question your auditor will ask.",
     icon: "Activity",
     engagement: "Monthly",
     forWhom:
@@ -100,7 +100,7 @@ Then we wire the identity, the tool surface, and the audit trail, so an incident
       "Monthly, cancel with 30 days notice. Priced on system count and review cadence.",
     deliverables: [
       "Evaluation regression runs on every release",
-      "Drift monitoring with thresholds tied to your data",
+      "Drift monitoring with thresholds set from your data",
       "Quarterly audit pack: coverage, incidents, changes, open gaps",
       "Incident rehearsal and a named escalation path",
     ],

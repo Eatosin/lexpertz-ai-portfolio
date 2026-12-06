@@ -54,13 +54,13 @@ const DEFAULT_STEPS: Step[] = [
   {
     title: "Reference Implementation",
     description:
-      "Weeks 1–3. A working reference for the chosen practice area, evaluated daily against the golden set.",
+      "Weeks 1 to 3. A working reference for the chosen practice area, evaluated daily against the golden set.",
     theme: "blue",
   },
   {
     title: "Production Handoff",
     description:
-      "Weeks 4–6. We pair with your engineers to land the system in production with runbooks, dashboards, and a regression CI hook.",
+      "Weeks 4 to 6. We pair with your engineers to land the system in production with runbooks, dashboards, and a regression CI hook.",
     theme: "indigo",
   },
   {

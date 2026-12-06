@@ -47,7 +47,7 @@ export const primaryNav: NavGroup[] = [
       {
         label: "Case Studies",
         href: "/case-studies",
-        description: "Real client engagements and outcomes.",
+        description: "Open-source builds and the numbers behind them.",
       },
       {
         label: "Insights",
@@ -99,6 +99,7 @@ export const footerColumns: NavGroup[] = [
     items: [
       { label: "Case Studies", href: "/case-studies" },
       { label: "Insights", href: "/insights" },
+      { label: "Permission Test Kit", href: "/resources/rag-permission-test-kit" },
     ],
   },
   {
@@ -117,8 +118,8 @@ export const siteConfig = {
   shortName: "Lexpertz",
   url: "https://www.lexpertzai.cc",
   description:
-    "Precision AI & Logic Assurance. Enterprise RAG pipelines, agentic workflows, MLOps, and physics-informed AI auditing — engineered by a physicist who ships.",
-  tagline: "Architecting intelligence through physics-based MLOps and LLMs.",
+    "Evidence-gated RAG, agent authority, and audit-ready evaluation for regulated, document-heavy work. Built by a physicist who ships.",
+  tagline: "AI systems that can prove what they did.",
   /** The one address leads are actually delivered to (Resend sender domain). */
   contactEmail: "brief@mail.lexpertzai.cc",
   founderName: "Owadokun Tosin Tobi",

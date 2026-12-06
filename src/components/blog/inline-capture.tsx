@@ -29,7 +29,7 @@ export function InlineCapture({ variant }: InlineCaptureProps) {
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
         {isRag
           ? "Four personas, five documents, twelve probes, and a scoring sheet. Run it before the next vendor demo."
-          : "Technical notes on AI systems that have to prove what they did. No drip sequence, no AI slop."}
+          : "Technical writing on AI systems that have to prove what they did, sent when a new piece ships."}
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <Button

@@ -97,6 +97,25 @@ directory under `skills/` and alias it in `.dsh/skills` (shared with OpenCode).
 Do not name a skill `plan`, `compact`, `goal`, or `permission`; those are host
 commands and would shadow the skill.
 
+## Humanizer (committed, shared with OpenCode)
+
+`skills/humanizer/SKILL.md` is the upstream
+[`blader/humanizer`](https://github.com/blader/humanizer) skill (v4.0.0, MIT),
+with the description normalized to the one-line DSH contract and
+`user-invocable: true`. `.dsh/skills/humanizer` is a committed alias, so
+`/humanizer` works in DSH and OpenCode reads the same file from `skills/`.
+
+The deterministic half is `.dsh/bin/humanize-scan.mjs`:
+
+```bash
+npm run check:humanize        # content/insights, fails on strong tells
+npm run check:humanize:site   # src/ copy, same rules
+```
+
+It is wired into the `prose` CI job and the publish checklist. It cannot
+rewrite prose, only fail on the strong tells; run `/humanizer` first, then the
+scanner. Warnings (stock words, bold density, repeated openings) stay advisory.
+
 ## Vendored blog suite (32 skills)
 
 `.opencode/vendor/` is gitignored, so DSH cannot scan it directly:
@@ -108,6 +127,34 @@ bash .dsh/bin/link-vendor-skills.sh off   # remove them
 
 Leave it off unless you are working the blog pipeline — every model-invocable
 description is advertised in the session catalog.
+
+## Modern Web Guidance (fetched, not committed)
+
+[`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance)
+is one skill: `SKILL.md`, 211 guides, and a CLI answering `search`, `retrieve`,
+and `legacy-scan`. It steers agents to current platform APIs — `<dialog>` and
+popover, container queries, view transitions, `:user-invalid`, fetch priority,
+`content-visibility` — instead of the legacy patterns still dominant in training
+data. ~14 MB, most of it a vector index, so it is fetched like the blog suite and
+never committed.
+
+```bash
+bash .dsh/bin/fetch-modern-web-guidance.sh          # install (pinned 1.0.2)
+bash .dsh/bin/fetch-modern-web-guidance.sh --check  # exit 1 when missing
+bash .dsh/bin/fetch-modern-web-guidance.sh --force  # re-download
+```
+
+- Lands in `.opencode/vendor/modern-web-guidance/` (gitignored), aliased to
+  `.dsh/skills/modern-web-guidance` (also gitignored) and registered as an
+  OpenCode skill root in `opencode.json`.
+- `bash .dsh/bin/mwg <search|retrieve|legacy-scan>` runs the vendored CLI. Use it
+  instead of the skill body's `npx modern-web-guidance@latest` line: `~/.npm` is
+  read-only in the sandbox and a pinned corpus keeps the guides aligned with the
+  scan rules.
+- Version and tarball SHA-256 live in the fetch script; bump both in one commit.
+  `--force` is the only way to re-download.
+- Unlike the blog aliases, leave this installed — one description is advertised,
+  and the 211 guides are only read when `retrieve` opens them.
 
 ## Profile bundle: `.dsh/harness/` (installed)
 

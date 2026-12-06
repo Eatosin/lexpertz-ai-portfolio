@@ -14,7 +14,7 @@ import { trackCTA } from "@/lib/analytics";
 
 /** Brand line shown on the footer's blue brand card. */
 const FOOTER_BRAND_LINE =
-  "Architecting intelligence through physics-based MLOps.";
+  "AI systems that can show their work.";
 
 /** Footer — dual-card close: brand card + link card with Substack embed. */
 export function Footer() {

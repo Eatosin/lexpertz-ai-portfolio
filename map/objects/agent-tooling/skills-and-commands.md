@@ -10,7 +10,7 @@ entity: .opencode
 
 # Skills and commands
 
-Eleven repo skills, six `.opencode/skills`, eleven commands and eight subagents — all plain markdown folders that OpenCode V2 discovers by naming convention.
+Twelve repo skills, six `.opencode/skills`, twelve commands and eight subagents — all plain markdown folders that OpenCode V2 discovers by naming convention.
 
 ## Why this shape
 
@@ -18,14 +18,15 @@ A skill is a folder with `SKILL.md`; a command is a file in `.opencode/commands/
 
 ## Shape
 
-- Repo skills (11): `skills/<id>/SKILL.md` — api-design, backend-patterns, coding-standards, e2e-testing, eval-harness, frontend-patterns, frontend-slides, security-review, strategic-compact, tdd-workflow, verification-loop.
+- Repo skills (12): `skills/<id>/SKILL.md` — api-design, backend-patterns, coding-standards, e2e-testing, eval-harness, frontend-patterns, frontend-slides, humanizer, security-review, strategic-compact, tdd-workflow, verification-loop. `humanizer` is the one writing skill: it removes AI tells, and `.dsh/bin/humanize-scan.mjs` is its deterministic pre-publish gate.
 - Local skills (6): `.opencode/skills/{defuddle,graphify,json-canvas,obsidian-bases,obsidian-cli,obsidian-markdown}/SKILL.md`.
 - Installed marketing skills (10): `.agents/skills/` — product-marketing, social, content-strategy, copywriting, ad-creative, marketing-psychology, analytics, conversion-tracking, ai-seo, marketing-loops. Gitignored; restore with `npx skills add coreyhaines31/marketingskills -a opencode` (`docs/process/development.md`). Their source and hashes are in `skills-lock.json`.
 - Commands (12): `.opencode/commands/*.md` — `/plan`, `/tdd`, `/code-review`, `/security`, `/build-fix`, `/refactor-clean`, `/quality-gate`, `/update-docs`, `/verify`, `/checkpoint`, `/learn`, `/map-update`.
 - Subagents (8): `.opencode/agents/*.md`.
-- Vendored (31 `blog-*`): `.opencode/vendor/claude-blog/`, gitignored, registered in `opencode.json:10`.
+- Vendored (31 `blog-*`): `.opencode/vendor/claude-blog/`, gitignored, registered in `opencode.json:12`.
+- Vendored Modern Web Guidance (1): `.opencode/vendor/modern-web-guidance/skills` — 211 guides plus a `search`/`retrieve`/`legacy-scan` CLI. Gitignored, registered in `opencode.json:13`, fetched by `.dsh/bin/fetch-modern-web-guidance.sh`, driven with `bash .dsh/bin/mwg`.
 
-Citations: `opencode.json:9-12`
+Citations: `opencode.json:10-15`
 
 ## Connected to
 

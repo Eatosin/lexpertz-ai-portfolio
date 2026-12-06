@@ -7,7 +7,7 @@ export const caseStudies: CaseStudySurface[] = [
     client: "Open Source",
     industry: "AI / Content Automation",
     summary:
-      "Built a fully agentic LangGraph workflow that researches trending stories via NewsAPI + Tavily, drafts articles with Llama 3.3, designs visuals with Flux.1, and enforces quality through a self-correcting Critic Agent loop — all end-to-end in under 60 seconds.",
+      "A LangGraph workflow that researches trending stories through NewsAPI and Tavily, drafts with Llama 3.3, makes the art with Flux.1, and sends every draft through a critic node. Cold run to publishable draft: under 60 seconds.",
     sections: [
       {
         heading: "The brief",
@@ -19,7 +19,7 @@ export const caseStudies: CaseStudySurface[] = [
       },
       {
         heading: "What it proved",
-        body: "End-to-end latency under 60 seconds on a cold run, with the critic loop absorbing most retries. The interesting part is not the speed — it is that the retry budget is bounded, so the system degrades to refusal instead of publishing something it cannot defend.",
+        body: "End-to-end latency under 60 seconds on a cold run, with the critic loop absorbing most retries. The retry budget is bounded, so the system refuses to publish rather than shipping something it cannot defend.",
       },
     ],
     metrics: [
@@ -36,7 +36,7 @@ export const caseStudies: CaseStudySurface[] = [
     client: "Lexpertz AI",
     industry: "Legal / FinTech",
     summary:
-      "Engineered a deterministic multi-agent LangGraph circuit with an adversarial prosecutor node. Uses MCP Protocol to bridge local IDEs to a FastAPI cloud backend. RAGAS Faithfulness drops trigger cyclical retries — achieving 99.9% verifiable output on SEC filings and legal MSAs.",
+      "A deterministic LangGraph circuit with an adversarial prosecutor node, bridged from local IDEs to a FastAPI backend over MCP. When RAGAS faithfulness drops, the circuit retries with narrower retrieval and reaches 99.9% verifiable output on SEC filings and legal MSAs.",
     sections: [
       {
         heading: "The brief",
@@ -48,7 +48,7 @@ export const caseStudies: CaseStudySurface[] = [
       },
       {
         heading: "What it proved",
-        body: "99.9% verifiable output across SEC filings and legal MSAs in the evaluation set, with the runtime container down 2.5GB and cold boot under a second. The failure mode that remains is a missing document — which the system reports rather than hides.",
+        body: "99.9% verifiable output across SEC filings and legal MSAs in the evaluation set, with the runtime container down 2.5GB and cold boot under a second. The remaining failure mode is a missing document, which the system reports instead of hiding.",
       },
     ],
     metrics: [
@@ -65,7 +65,7 @@ export const caseStudies: CaseStudySurface[] = [
     client: "Open Source",
     industry: "MLOps",
     summary:
-      "A FastAPI microservice using physics-informed Z-score thresholds (>2.5σ) to detect data drift in production ML pipelines. Integrates an automated RAG agent powered by Gemini 2.5 for root cause analysis on error logs — no human escalation needed.",
+      "A FastAPI service that flags data drift in production ML pipelines with physics-informed Z-score thresholds, then hands confirmed drifts to a Gemini 2.5 RAG agent that writes the root-cause note.",
     sections: [
       {
         heading: "The brief",
@@ -94,7 +94,7 @@ export const caseStudies: CaseStudySurface[] = [
     client: "Research",
     industry: "Quant / Trading",
     summary:
-      "Trained an XGBoost classifier on 5,000 trading scenarios to predict trade fill probability in volatile prediction markets. Avoids liquidity traps by gating every trade through confidence thresholds — simulated PnL of +$18,211.",
+      "An XGBoost classifier trained on 5,000 trading scenarios to predict fill probability in volatile prediction markets, gating every trade through a confidence threshold. Simulated PnL: +$18,211 after fees.",
     sections: [
       {
         heading: "The question",
@@ -106,7 +106,7 @@ export const caseStudies: CaseStudySurface[] = [
       },
       {
         heading: "What it showed",
-        body: "Simulated PnL of +$18,211 after fees, with the gate responsible for most of the improvement over the ungated baseline. This is simulation, not live capital: the deliverable is a filter, not a promise.",
+        body: "Simulated PnL of +$18,211 after fees, with the gate responsible for most of the improvement over the ungated baseline. This is simulation, not live capital. What we ship is a filter you can test against your own fills.",
       },
     ],
     metrics: [
@@ -123,7 +123,7 @@ export const caseStudies: CaseStudySurface[] = [
     client: "Research",
     industry: "Cybersecurity",
     summary:
-      "PyTorch ResNet-style CNN trained on Mel-spectrograms to detect synthetic audio artifacts and GAN-based deepfakes via real-time spectral analysis. Achieves 100% detection accuracy on benchmark test sets.",
+      "A PyTorch ResNet-style CNN that reads Mel-spectrograms to spot synthetic audio and GAN deepfakes. It reaches 100% detection on the benchmark test sets.",
     sections: [
       {
         heading: "The brief",
@@ -135,7 +135,7 @@ export const caseStudies: CaseStudySurface[] = [
       },
       {
         heading: "What it proved",
-        body: "100% detection on the benchmark test sets with a model small enough to run near real time. Benchmark accuracy is a ceiling, not a field guarantee — the next step is adversarial augmentation against unseen vocoders.",
+        body: "100% detection on the benchmark test sets with a model small enough to run near real time. Benchmark accuracy is a ceiling, not a field guarantee. The next step is adversarial augmentation against unseen vocoders.",
       },
     ],
     metrics: [

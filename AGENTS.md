@@ -23,6 +23,7 @@ Next.js 16 marketing site for Lexpertz AI (live at `lexpertzai.cc`): the app in 
 | change a route, page, section, or component | [map/objects/component-library/CONTEXT.md](map/objects/component-library/CONTEXT.md), [app-shell](map/objects/app-shell/CONTEXT.md) |
 | publish or fix an insight | [map/processes/publish-insight.md](map/processes/publish-insight.md), then [blog-pipeline](docs/process/blog-pipeline.md) |
 | change color, type, or spacing | [map/objects/design-system/CONTEXT.md](map/objects/design-system/CONTEXT.md), then [design-system](docs/design/design-system.md) |
+| reach for a web platform API (dialog, popover, container queries, forms, CWV) | `bash .dsh/bin/mwg search "<topic>"` first — Modern Web Guidance, then [component-library](map/objects/component-library/CONTEXT.md) |
 | harness, skills, commands | [map/objects/agent-tooling/CONTEXT.md](map/objects/agent-tooling/CONTEXT.md), then [.dsh/README.md](.dsh/README.md) for DSH or [development](docs/process/development.md) for OpenCode |
 | run or verify the build | [map/processes/dev-and-build.md](map/processes/dev-and-build.md) |
 
@@ -34,7 +35,10 @@ Next.js 16 marketing site for Lexpertz AI (live at `lexpertzai.cc`): the app in 
 | Build + typecheck — the only typecheck path | `npm run build` |
 | Lint | `npm run lint` |
 | Add shadcn/ui component | `npm install` then `npx shadcn add <name>` |
+| Modern Web Guidance CLI | `bash .dsh/bin/mwg search "<topic>"` — install once with `bash .dsh/bin/fetch-modern-web-guidance.sh` |
 | Check map links | `python -I map/_tools/links.py` |
+| Humanize scan (posts) | `npm run check:humanize` |
+| Humanize scan (site copy) | `npm run check:humanize:site` |
 | Sync the map after a change | `/map-update` |
 
 No test framework is installed: `npm test` fails. There is no `tsc --noEmit` path.

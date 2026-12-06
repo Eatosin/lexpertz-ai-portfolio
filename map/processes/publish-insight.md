@@ -27,9 +27,10 @@ The file *is* the registration: there is no registry to update and no CMS. The p
 
 1. Write `content/insights/<slug>.md` with `title`, `summary`, `publishedAt` (`YYYY-MM-DD`), `category`; see the schema at `src/lib/insights.ts:28-42`.
 2. Set `draft: true` while iterating — visible in `next dev`, excluded from production and the sitemap.
-3. Run `npm run build`; a bad field names the file and the Zod error.
-4. Verify the rendered page at ~375px and ≥1280px, including tables and figures (`src/lib/markdown.ts:58,86`).
-5. Remove `draft` and commit; the sitemap picks up `publishedAt` as `lastModified` (`src/app/sitemap.ts:58`).
+3. Run the `/humanizer` pass on the file, then `npm run check:humanize`; zero strong tells before the build.
+4. Run `npm run build`; a bad field names the file and the Zod error.
+5. Verify the rendered page at ~375px and ≥1280px, including tables and figures (`src/lib/markdown.ts:58,86`).
+6. Remove `draft` and commit; the sitemap picks up `publishedAt` as `lastModified` (`src/app/sitemap.ts:58`).
 
 ## If you change this
 
@@ -41,6 +42,7 @@ The file *is* the registration: there is no registry to update and no CMS. The p
 | Surface | Role |
 |---|---|
 | authors / `blog-*` skills | produce the markdown |
+| `/humanizer` + `npm run check:humanize` | removes AI tells and fails CI on strong ones |
 | `npm run build` | validates and prerenders |
 | crawlers | read the sitemap entry |
 

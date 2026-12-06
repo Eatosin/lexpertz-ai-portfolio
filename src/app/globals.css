@@ -355,7 +355,12 @@
       hsl(var(--brand-cyan)) 0%,
       hsl(var(--brand-blue)) 100%
     );
+    /* Ring mask: the prefixed pair stays for older WebKit, the standard
+       shorthand carries modern browsers (complex-shapes guide). */
     -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;

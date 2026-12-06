@@ -156,11 +156,11 @@ export function ContactForm() {
             Start a conversation
           </Badge>
           <h1 className="heading-page">
-            Let&apos;s architect your intelligence.
+            What can&apos;t your AI prove?
           </h1>
           <p className="text-lg text-muted-foreground">
-            Direct line to the founder — no salespeople, no bots. I answer
-            every serious inquiry within one business day.
+            Direct line to the founder. I answer every serious inquiry within one
+            business day.
           </p>
         </div>
 
@@ -171,7 +171,7 @@ export function ContactForm() {
             role="status"
             className="rounded-lg border border-success/40 bg-success/10 p-6 outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <h2 className="heading-card">Got it — we&apos;ll be in touch.</h2>
+            <h2 className="heading-card">Got it. We&apos;ll be in touch.</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Your brief is in. I reply within one business day. Want to
               fast-track? Email{" "}

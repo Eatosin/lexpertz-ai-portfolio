@@ -13,4 +13,4 @@ Campaign work: briefs, calendars, post drafts, and results. Not site content (th
 
 ## Check
 
-Before a post ships: no AI tells (see `.agents/skills/social/SKILL.md`), claims match `.agents/product-marketing.md` proof points, and every link carries a UTM.
+Before a post ships: run the `/humanizer` pass and `npm run check:humanize`; claims match `.agents/product-marketing.md` proof points; every link carries a UTM.

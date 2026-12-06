@@ -149,7 +149,7 @@ export async function POST(request: Request) {
       from,
       to: [to],
       reply_to: email,
-      subject: `New brief: ${projectType}${company ? ` — ${company}` : ""}`,
+      subject: `New brief: ${projectType}${company ? ` (${company})` : ""}`,
       text,
     }),
   });

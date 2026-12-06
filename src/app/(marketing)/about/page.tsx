@@ -23,7 +23,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
-  description: `${siteConfig.founderName} — Physics undergraduate turned AI Architect. Building deterministic LangGraph systems, physics-informed MLOps, and zero-hallucination RAG pipelines.`,
+  description: `${siteConfig.founderName} builds evidence-gated RAG systems, agent authority models, and evaluation harnesses for regulated work.`,
   path: "/about",
   image: {
     url: "/founder.jpg",
@@ -44,8 +44,8 @@ const PROOF_STATS = [
     value: <CountUp value={4} />,
   },
   {
-    label: "RAG Pipelines in Production",
-    value: <CountUp value={250} suffix="+" />,
+    label: "Citation granularity",
+    value: "Line-level",
   },
   {
     label: "Uptime Guarantee",
@@ -58,17 +58,17 @@ const TENETS = [
   {
     icon: ShieldCheck,
     title: "Verifiable",
-    body: "Every system I ship is measured against RAGAS telemetry and validated by a prosecutor node that forces retries until faithfulness exceeds 90%.",
+    body: "Every system I ship is measured against RAGAS telemetry. A prosecutor node sends the draft back until faithfulness clears 90%.",
   },
   {
     icon: Atom,
     title: "Physics-Informed",
-    body: "Physics-informed anomaly detection and enterprise RAG pipelines that cite their sources line-by-line.",
+    body: "Drift thresholds come from each feature's own variance, not a global cutoff.",
   },
   {
     icon: Workflow,
     title: "Self-Correcting",
-    body: "Deterministic multi-agent LangGraph systems with adversarial verification. No black boxes. No magic. Just verifiable, auditable intelligence.",
+    body: "Deterministic LangGraph systems with adversarial verification. A failed check triggers a retry, not a confident guess.",
   },
 ];
 
@@ -77,25 +77,25 @@ const evolutionPhases: Step[] = [
   {
     title: "2018 · The Foundation",
     description:
-      "Launched Lexpertz Technologies — focused on SEO, digital marketing, and web architecture. The seed of entrepreneurship was planted during what I now call the 'Passive Learning' phase.",
+      "Launched Lexpertz Technologies, doing SEO, digital marketing, and web architecture. That was the first business, and the first lesson in shipping for clients.",
     theme: "cyan",
   },
   {
     title: "2023 · The Catalyst: 2 Weeks to 3 Days",
     description:
-      "Facing a complex Physics concept that traditionally required 14 days to master, I used Generative AI to deconstruct and internalize it in just 72 hours. That moment made the power of AI as a force multiplier undeniable — it became the pivot point of my career.",
+      "A physics topic that usually took two weeks to learn took three days with a generative model. I have been building with the same force multiplier since.",
     theme: "blue",
   },
   {
     title: "2024 · The Strategic Pivot",
     description:
-      "Shifted focus from general tech to deep AI Engineering. Began architecting Enterprise RAG pipelines, LangGraph-orchestrated agentic systems, and decision-making AI. Transitioned from using tools to building the intelligence behind them.",
+      "Moved from general web work into AI engineering: RAG pipelines, LangGraph agents, and systems that make decisions. The shift was from using tools to building them.",
     theme: "indigo",
   },
   {
     title: "2025-2026 · Lexpertz AI: The Visionary Phase",
     description:
-      "The evolution is complete. Architecting SOTA agentic workflows with adversarial verification, physics-informed MLOps, and zero-hallucination RAG pipelines. Shipping open-source projects that prove AI can reason, act, and self-correct — not just generate.",
+      "Now building agentic workflows with adversarial verification, drift monitoring tuned to each feature's variance, and RAG pipelines that cite their sources. The open-source work is the proof.",
     theme: "cyan",
   },
 ];
@@ -112,8 +112,8 @@ export default function AboutPage() {
             Founder & Lead AI Engineer
           </Badge>
           <h1 className="heading-page">
-            Built by a physicist who makes AI systems reason, act, and
-            self-correct.
+            Built by a physicist who ships AI systems that can prove what they
+            did.
           </h1>
         </SlideUp>
 
@@ -140,11 +140,11 @@ export default function AboutPage() {
         <Section id="mission" className="mx-auto max-w-3xl">
           <h2 className="heading-section">Physics-Informed Intelligence</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Lexpertz exists because standard LLMs hallucinate, drift, and break
-            silently in production. I bridge theoretical physics and production
-            MLOps — building deterministic multi-agent LangGraph systems with
-            adversarial verification, physics-informed anomaly detection, and
-            enterprise RAG pipelines that cite their sources line-by-line.
+            Lexpertz exists because language models still invent facts, drift
+            after a data change, and fail without telling anyone. I build
+            systems that check their own output: deterministic LangGraph
+            agents, drift detection tuned to each feature, and retrieval that
+            cites the sentence it used.
           </p>
 
           <StaggerContainer className="mt-8 grid gap-4 md:grid-cols-3">

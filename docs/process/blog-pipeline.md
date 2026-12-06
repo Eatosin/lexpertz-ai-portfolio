@@ -111,7 +111,34 @@ gitignored, so **every clone and CI runner needs that git clone step.**
    with the frontmatter contract above. The skill's own defaults (author,
    output paths, HTML assumptions) are Claude Code conventions — the filename,
    location, and frontmatter fields are what this site needs.
-3. `npm run build` validates frontmatter and prerenders.
+3. **Humanize before build.** Load `/humanizer`, point it at the file, and let
+   it edit prose only. Then run `npm run check:humanize`. The build will pass
+   with AI tells still in the post; this gate will not, and CI runs it.
+4. `npm run build` validates frontmatter and prerenders.
+
+### Humanize before publish
+
+Every post and every site-copy change gets the same two-step pass:
+
+1. **`/humanizer`** (`skills/humanizer/SKILL.md`, upstream
+   [`blader/humanizer`](https://github.com/blader/humanizer), MIT). It finds the
+   structural tells in context and rewrites them without dropping claims.
+2. **`npm run check:humanize`** for posts, `npm run check:humanize:site` for
+   `src/` copy. The scanner (`.dsh/bin/humanize-scan.mjs`) is dependency-free
+   and deterministic. It fails on staged contrasts, closers, aphorisms,
+   run-ups, chatbot residue, inflated significance, em/en dashes, and curly
+   quotes. It warns on stock words, sales language, bold density, repeated
+   sentence openings, and template headings.
+
+The scanner is the floor, not the whole edit. A post can pass it and still
+sound like a model: it cannot see a paragraph that restates the heading, a
+contrast split across two paragraphs, or a claim that is true but dressed up.
+Run the skill first, then the scanner.
+
+The 11 posts written before this gate shared four headings verbatim
+(`Key Takeaways`, `Frequently Asked Questions`, `The short version`,
+`Further reading`). Vary at least two of them in a new post when a natural
+alternative fits the section; keep the sections themselves.
 
 ### Which skills work here
 
@@ -153,6 +180,9 @@ gitignored, so **every clone and CI runner needs that git clone step.**
       3-5 word hook, one artefact, readable at 300px
 - [ ] 5-10 contextual internal links to insights, case studies, or service pages
 - [ ] One CTA in the final paragraph, pointing at the most relevant service page
+- [ ] `/humanizer` pass done on the title, summary, and body
+- [ ] `npm run check:humanize` passes (zero strong tells)
+- [ ] Headings are not a verbatim copy of the house template
 - [ ] `npm run build` passes
 - [ ] Verified at ~375px and ≥1280px
 - [ ] `draft: true` while iterating; removed before commit

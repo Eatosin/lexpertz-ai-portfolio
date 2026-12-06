@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = buildMetadata({
   title: "Axiom Verify",
   description:
-    "LLM answer verification and guardrail platform built by engineers who deploy at scale. Private beta.",
+    "Verification and guardrails for LLM answers. Private beta.",
   path: "/products/axiom-verify",
 });
 
@@ -23,12 +23,12 @@ export default function AxiomVerifyPage() {
           Axiom Verify
         </h1>
         <p className="mt-3 text-xl text-muted-foreground">
-          LLM answer verification and guardrail platform for teams shipping
-          retrieval and agentic systems to production.
+          Checks an LLM answer against the evidence before it reaches a
+          customer, and logs what it checked.
         </p>
 
         <div className="mt-8 rounded-lg border border-border bg-card p-6">
-          <h2 className="heading-card mb-3">Coming soon</h2>
+          <h2 className="heading-card mb-3">Private beta</h2>
           <p className="text-sm text-muted-foreground">
             Axiom Verify is in private beta. Sign up for early access and
             we&rsquo;ll get you a sandbox within a business day.

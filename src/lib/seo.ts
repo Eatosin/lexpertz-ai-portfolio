@@ -23,7 +23,7 @@ export const defaultOgImage: OgImage = {
   url: "/og/default.png",
   width: 1200,
   height: 630,
-  alt: "Lexpertz AI — AI systems that can prove what they did",
+  alt: "Lexpertz AI: AI systems that can prove what they did",
 };
 
 type BuildMetadataArgs = {

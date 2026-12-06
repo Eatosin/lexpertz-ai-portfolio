@@ -28,8 +28,9 @@ There is no test framework and no `tsc --noEmit` path here, so `npm run build` i
 1. `npm install` once (Node 22+, `package.json:6-8`).
 2. `npm run dev` → <http://localhost:3000> (`package.json:6`).
 3. Edit; verify visually at ~375px and ≥1280px (`docs/standards/responsive.md`).
-4. `npm run build` — typecheck plus prerender of static routes and insight pages; service and case-study detail routes render on demand (`package.json:7`).
-5. `npm run lint` (`package.json:9`; CI runs it in `.github/workflows/quality.yml`).
+4. If the change touched prose, `npm run check:humanize` (posts) or `npm run check:humanize:site` (site copy). Zero strong tells before the build.
+5. `npm run build` — typecheck plus prerender of static routes and insight pages; service and case-study detail routes render on demand (`package.json:7`).
+6. `npm run lint` (`package.json:9`; CI runs it in `.github/workflows/quality.yml`).
 
 ## If you change this
 
@@ -41,7 +42,7 @@ There is no test framework and no `tsc --noEmit` path here, so `npm run build` i
 | Surface | Role |
 |---|---|
 | developers | run the loop |
-| GitHub Actions | repeats steps 1, 4, 5 on push |
+| GitHub Actions | repeats steps 1, 4, 5, 6 on push; the `prose` job runs both humanize scans |
 
 ## See
 

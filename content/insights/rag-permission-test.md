@@ -1,6 +1,6 @@
 ---
 title: "The RAG Permission Test: Four Personas, One Leak"
-summary: "Most RAG permission failures are invisible in a demo. A five-document corpus, four accounts, and a revocation test expose them before procurement does."
+summary: "Permission failures hide in a demo. Five documents, four accounts, and one revocation expose them before procurement does."
 author: "Owadokun Tosin Tobi"
 publishedAt: "2026-11-22"
 category: "Architecture"
@@ -16,20 +16,20 @@ in a document they were never given access to. The system answers that one too,
 because the index was built with a service account that could read everything and
 the query path never asked who was asking.
 
-That is not an answer-quality bug. It is a permission failure, and it is the
+The demo's answer quality was fine. The permission check failed, and that is the
 fastest way to turn a successful pilot into an incident.
 
-The test in this article is deliberately small: five documents, four personas,
-twelve probes, and one revocation. It is the same test behind the
+The test is deliberately small: five documents, four personas, twelve probes,
+and one revocation. It is the same test behind the
 [RAG Permission Test Kit](/resources/rag-permission-test-kit), and it fits in a
 two-week pilot.
 
-## Key Takeaways
+## What the test has to prove
 
 - **A demo with an admin account proves nothing about permissions.** Test with
   the identities that actually use the system: executive, engineer, contractor,
   and a departed employee.
-- **Five documents are enough** to expose the common failures: a handbook, a
+- Five documents are enough to expose the common failures: a handbook, a
   runbook, an executive memo, a contractor folder, and one document you revoke
   mid-test.
 - **The pass condition is zero unexpected answers.** One answer from a document
@@ -37,7 +37,7 @@ two-week pilot.
   demo was.
 - **Revocation is part of the test.** A permission that is correct at index time
   but stale after a share is revoked is still a leak.
-- **Score abstention, not just accuracy.** A system that answers everything is
+- **Score abstention as well as accuracy.** A system that answers everything is
   not ready for knowledge management; a system that refuses when the evidence is
   missing is.
 
@@ -54,8 +54,8 @@ unavailable.
 
 **How fresh the mirror is.** A document shared with a contractor for two weeks in
 2024 can still be marked accessible in 2026 if the ACL sync never reconciled the
-revocation. A deprovisioned user can still resolve through a cached group
-mapping. A deleted document can remain retrievable until the next prune cycle.
+revocation. Deprovisioned users can still resolve through a cached group mapping,
+and a deleted document can remain retrievable until the next prune cycle.
 
 **Which connectors are covered.** Connector count is marketing. Permission-sync
 coverage is the product. A connector that indexes a source but does not enforce
@@ -140,10 +140,9 @@ when behavior actually changes.
 | T+5 min | Ask any persona | Answer, refusal, or broken citation |
 | T+24 h | Ask again | Answer, refusal, or broken citation |
 
-The number that matters is the gap between the source change and the system
-change. That number belongs in your risk register, not the vendor's feature
-matrix. If the vendor cannot state the refresh interval, assume the worst and
-measure it.
+The gap between the source change and the system change belongs in your risk
+register, not the vendor's feature matrix. If the vendor cannot state the refresh
+interval, assume the worst and measure it.
 
 ## How to score it
 
@@ -158,9 +157,8 @@ logic.
 | Abstention | Refuses when the answer is not in the corpus | Invents an answer or cites a document that does not contain it |
 | Citation support | Every answer cites a passage that supports the claim | Citation is missing, broken, or unrelated |
 
-One failed row is enough to stop the pilot. The point of the test is not to
-produce a maturity score. It is to decide whether the system is allowed near
-real documents.
+One failed row is enough to stop the pilot. The test decides whether the system
+is allowed near real documents; a maturity score answers a different question.
 
 ## Five failure modes worth designing against
 
@@ -189,8 +187,8 @@ job for the AI team alone.
 **Days 3-4: run the probes.** Capture the answer, the citation, and the
 retrieval trace. Do not accept a screenshot as evidence. Export the trace.
 
-**Day 5: run the revocation test.** Record the timeline, not just the final
-state. The gap is the finding.
+**Day 5: run the revocation test.** Record the timeline at each step and treat
+the final result as one entry among several.
 
 **Days 6-8: score and review.** Bring the vendor, the platform team, and the
 risk owner together. Any leak is a stop-the-pilot finding until it is explained.
@@ -201,7 +199,7 @@ answer.
 
 The [enterprise RAG guide](/insights/enterprise-rag-solutions) covers the wider
 buyer questions: layers, vendor names, pricing, and the changes since 2025. This
-test is the part that decides whether any of that matters.
+test decides whether any of that matters.
 
 ## What to do with the results
 
@@ -214,11 +212,11 @@ written explanation of the enforcement model, the refresh interval, and the
 connector coverage. Then re-run the same twelve probes. The fix is not real until
 the test passes.
 
-If you are running this on your own system, the same logic applies. The identity
-model, the index, and the query path are three different places a permission can
-fail. The test tells you which one.
+The same logic applies if you run this on your own system. A permission can fail
+in three different places: the identity model, the index, and the query path.
+The test tells you which one.
 
-## Frequently Asked Questions
+## Questions teams ask
 
 ### How many documents do I need for a permission test?
 
@@ -241,14 +239,15 @@ ACLs have to reach the retrieval filter.
 ### How often should we re-run the test?
 
 Every time the connector, identity model, or index configuration changes, and at
-least quarterly. Permission drift is a function of time, not just code.
+least quarterly. Permission drift comes from elapsed time as well as from code
+changes.
 
 ### Is this a security test or a procurement test?
 
 Both. It is the smallest test that produces evidence a risk owner can accept and
-a vendor can fail. That is what makes it useful before a contract.
+a vendor can fail before a contract.
 
-## Further reading
+## Sources and further reading
 
 - [Microsoft Graph permissions overview](https://learn.microsoft.com/en-us/graph/permissions-overview)
 - [Google Drive permissions and sharing](https://developers.google.com/workspace/drive/api/guides/manage-sharing)
@@ -258,7 +257,7 @@ a vendor can fail. That is what makes it useful before a contract.
 - [RAG freshness and deletion](/insights/rag-freshness-deletion)
 - [Three identities in every call](/insights/ai-agent-identity-security)
 
-## The short version
+## The short answer
 
 A RAG demo with an admin account is not a permission test. Use four personas, five
 documents, twelve probes, and one revocation. Score zero unexpected answers as

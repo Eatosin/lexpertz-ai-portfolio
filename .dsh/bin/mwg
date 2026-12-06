@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Run the vendored Modern Web Guidance CLI against the local, pinned corpus.
+#
+#   bash .dsh/bin/mwg search "sticky header on scroll"
+#   bash .dsh/bin/mwg retrieve dialog,css
+#   bash .dsh/bin/mwg legacy-scan src --json
+#
+# No npx, no network: the corpus and its search index are installed by
+# .dsh/bin/fetch-modern-web-guidance.sh. Keeping the call local means the guides
+# an agent reads are the same version the scan rules were built from.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+skill="$root/.opencode/vendor/modern-web-guidance/skills/modern-web-guidance"
+
+if [ ! -f "$skill/modern-web.mjs" ]; then
+  echo "modern-web-guidance is not installed." >&2
+  echo "Run: bash .dsh/bin/fetch-modern-web-guidance.sh" >&2
+  exit 1
+fi
+
+# Guides over ~9.5 KB are written to a temp file instead of stdout. Point that
+# at the repo: the sandbox gives each command a fresh /tmp, so a file left in
+# /tmp cannot be read by the next tool call. .tmp/ is gitignored.
+export TMPDIR="$root/.tmp/mwg"
+mkdir -p "$TMPDIR"
+
+exec node "$skill/modern-web.mjs" "$@"

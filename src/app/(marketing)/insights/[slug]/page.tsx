@@ -165,7 +165,7 @@ export default async function InsightDetailPage({ params }: PageProps) {
           {post.coverImage ? (
             <Image
               src={post.coverImage}
-              alt={`${post.title} — cover illustration`}
+              alt={`${post.title} cover illustration`}
               width={1200}
               height={630}
               priority

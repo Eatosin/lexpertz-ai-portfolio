@@ -20,23 +20,23 @@ import { trackCTA } from "@/lib/analytics";
  * messaging and no JS motion.
  */
 
-const badgeCopy = "Enterprise AI That Ships — Not Just Demos";
+const badgeCopy = "Enterprise AI, deployed and audited";
 
 const taglineCopy = [
-  "We architect AI systems that",
-  "reason, act, and self-correct.",
+  "We build AI systems that",
+  "can show their work.",
 ] as const;
 
 const cardCopy = {
-  heading: "RAG pipelines, deployed.",
+  heading: "RAG pipelines that cite their sources.",
   description:
-    "Lexpertz designs enterprise-grade RAG and edge AI systems that turn proprietary data into decisions your teams can trust — observable, auditable, and production-ready.",
+    "Lexpertz designs enterprise RAG and edge AI systems that turn proprietary data into answers your team can check: line-level citations, action logs, and the tests that keep them working.",
 };
 
 const ctaCopy = {
   heading: "Ship AI that holds up in production.",
   description:
-    "Book a 30-minute architecture review. We'll audit your data layer, identify the highest-ROI AI surface, and leave you with a concrete plan.",
+    "Book a 30-minute architecture review. We will look at your data layer, find the AI surface worth building first, and leave you with a plan you can hand to engineering.",
 };
 
 function BrandGlowMesh() {
@@ -62,9 +62,9 @@ function HeroCTAs({ align = "start" }: { align?: "center" | "start" }) {
         variant="brand"
         size="lg"
         className="btn-tactile-brand rounded-xl"
-        onClick={() => trackCTA("hero_primary", "/contact")}
+        onClick={() => trackCTA("hero_primary", "/services/ai-proof-audit")}
       >
-        <Link href="/contact">Start Automation</Link>
+        <Link href="/services/ai-proof-audit">Start with an audit</Link>
       </Button>
       <Button
         asChild
@@ -73,7 +73,7 @@ function HeroCTAs({ align = "start" }: { align?: "center" | "start" }) {
         className="rounded-xl"
         onClick={() => trackCTA("hero_secondary", "/case-studies")}
       >
-        <Link href="/case-studies">View Solutions</Link>
+        <Link href="/case-studies">See the work</Link>
       </Button>
     </div>
   );
@@ -84,7 +84,7 @@ function StaticCinematicHero() {
   return (
     <section
       aria-label="Hero"
-      className="cinematic-hero dark relative isolate overflow-hidden bg-brand-glow py-24 lg:py-32"
+      className="cinematic-hero dark relative isolate -mt-16 overflow-hidden bg-background py-24 pt-40 text-foreground lg:py-32"
     >
       <BrandGlowMesh />
       <div className="bg-grid-theme absolute inset-0 z-0 pointer-events-none opacity-50" aria-hidden="true" />
@@ -98,7 +98,7 @@ function StaticCinematicHero() {
         <p
           role="heading"
           aria-level={1}
-          className="text-balance font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+          className="max-w-full break-words text-balance font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
         >
           {taglineCopy[0]}{" "}
           <span className="text-gradient-brand">{taglineCopy[1]}</span>
@@ -123,15 +123,16 @@ export function HeroCinematic() {
       >
         <CinematicHero
           brandName="Lexpertz"
+          badge={badgeCopy}
           tagline1={taglineCopy[0]}
           tagline2={taglineCopy[1]}
           cardHeading={cardCopy.heading}
           cardDescription={cardCopy.description}
           ctaHeading={ctaCopy.heading}
           ctaDescription={ctaCopy.description}
-          primaryCtaLabel="Start Automation"
-          primaryCtaHref="/contact"
-          secondaryCtaLabel="View Solutions"
+          primaryCtaLabel="Start with an audit"
+          primaryCtaHref="/services/ai-proof-audit"
+          secondaryCtaLabel="See the work"
           secondaryCtaHref="/case-studies"
         />
       </section>

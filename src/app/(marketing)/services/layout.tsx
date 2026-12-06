@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   description:
-    "RAG pipelines, agentic workflows, model evaluation, MLOps, and AI strategy — shipped by engineers who know on-call.",
+    "RAG pipelines, agentic workflows, evaluation, and MLOps, built and handed over by an engineer who knows on-call.",
 };
 
 export default function ServicesLayout({

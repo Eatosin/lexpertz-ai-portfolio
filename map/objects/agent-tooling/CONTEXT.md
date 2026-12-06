@@ -1,6 +1,6 @@
 # agent-tooling
 
-The harness, not the site: model config, skill paths, commands, subagents, and the vendored blog suite — for both OpenCode V2 and DeepSeek Harness (DSH).
+The harness, not the site: model config, skill paths, commands, subagents, and the vendored blog suite — for both OpenCode V2 and DeepSeek Harness (DSH). The fetched Modern Web Guidance corpus rides the same vendor path.
 
 ## What holds this cluster together
 

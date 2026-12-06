@@ -27,12 +27,14 @@ Discovery is by folder convention and fails silently: a skill in an unlisted roo
 ## Steps
 
 1. Choose the shape — `SKILL.md` for a loadable procedure, `.opencode/commands/<id>.md` for a slash entry, `.opencode/agents/<id>.md` for a delegated worker.
-2. Put it where discovery looks (`.opencode/skills/<id>/SKILL.md` or a root already in `opencode.json:9-12`).
+2. Put it where discovery looks (`.opencode/skills/<id>/SKILL.md` or a root already in `opencode.json:10-15`).
 3. If the root is new, add it to the `skills` array in `opencode.json`.
 4. Start a new session and load it with the skill tool; confirm the reported base directory.
 5. If it encodes a repo rule, link it from the relevant map card rather than duplicating the rule.
 
 For DSH, the shapes differ: a slash command is a user-invocable skill (`disable-model-invocation: true`), a subagent is a model-invocable persona skill, and a shared skill from `skills/` or `.opencode/skills/` needs an alias in `.dsh/skills/`. Add DSH-native skills only under `.dsh/skills/`; the full format, the `/plan` → `/plan-feature` rename, and the verification snippet are in [.dsh/README.md](../../.dsh/README.md).
+
+A third-party suite that is large or ships its own CLI (the blog suite, Modern Web Guidance) is fetched into `.opencode/vendor/`, gitignored, and aliased into `.dsh/skills/` by a committed script — never copied into `skills/`. Note the extra step in that script so a fresh clone can restore it.
 
 ## If you change this
 

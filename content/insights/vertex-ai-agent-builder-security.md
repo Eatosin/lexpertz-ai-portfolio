@@ -1,6 +1,6 @@
 ---
-title: "Vertex AI Agent Builder Security Posture: What Changed, and What to Lock Down"
-summary: "Vertex AI Agent Builder is now Gemini Enterprise Agent Platform, and the security model moved with it. Default-deny gateways, per-agent SPIFFE identity, and the three gaps the docs keep in separate pages."
+title: "Vertex AI Agent Builder Security: What Changed, What to Lock Down"
+summary: "Vertex AI Agent Builder is now Gemini Enterprise Agent Platform. Default-deny gateways, per-agent SPIFFE identity, and three gaps to close."
 author: "Owadokun Tosin Tobi"
 publishedAt: "2026-10-30"
 category: "Cloud Security"
@@ -21,18 +21,18 @@ different primitives, and they fail in different ways.
 This is a posture review of that stack: what is enforced, what is not, and where I would
 push back on a vendor claim before signing an architecture.
 
-## Key Takeaways
+## The short list
 
-- The control plane is **four components** — Agent Identity, Agent Registry, Policies,
-  and Agent Gateway — and **the default is deny**, not allow.
+- The control plane is four components: Agent Identity, Agent Registry, Policies, and
+  Agent Gateway. Access defaults to deny.
 - Each agent gets a **SPIFFE principal** rather than a shared service account, bound to
   mTLS and DPoP through a default Context-Aware Access policy. This is the load-bearing
   control; everything else keys off it.
-- **Redeploying creates a new principal.** IAM bindings are not inherited. Blue-green
+- Redeploying creates a new principal. IAM bindings are not inherited. Blue-green
   and Terraform rollouts lose access silently unless you re-bind after deploy.
-- Security controls are **not uniform**: RAG Engine supports VPC-SC but not CMEK or data
+- Security controls are not uniform: RAG Engine supports VPC-SC but not CMEK or data
   residency, and Vector Search supports residency but not CMEK.
-- **Preview models are excluded from the security controls entirely.** That single line
+- Preview models are excluded from the security controls entirely. That single line
   can invalidate an otherwise compliant architecture.
 
 ## The name changed, and so did the control plane
@@ -50,24 +50,23 @@ concepts under the old Agent Builder framing:
 | Policies | IAM unified access, Model Armor, semantic governance | What "allowed" means per call |
 | Agent anomalies | Behavioral detection on agent activity | Detection, not prevention |
 
-The important consequence: **you cannot assess this product by reading IAM alone.** A
+The consequence is that you cannot assess this product by reading IAM alone. A
 project can have perfectly scoped roles and still let an agent call an unregistered MCP
 server if the gateway is not in the path. The posture is the composition, not any single
 control.
 
-![Four components decide whether a call is allowed: Agent Identity, Agent Registry, and Policies feed the Agent Gateway, which sits between the caller and the runtime](/diagrams/vertex-agent-control-plane.svg "Figure 1 — The gateway is the enforcement point, but it is only as good as the three inputs it checks.")
+![Four components decide whether a call is allowed: Agent Identity, Agent Registry, and Policies feed the Agent Gateway, which sits between the caller and the runtime](/diagrams/vertex-agent-control-plane.svg "Figure 1: The gateway is the enforcement point, but it is only as good as the three inputs it checks.")
 
 ## Default deny is the architecture
 
-The single most useful sentence in the documentation is this: by default, all
-connections are blocked unless an explicit IAM policy grants access.
+The docs state it plainly: by default, all connections are blocked unless an explicit
+IAM policy grants access.
 
-That is a materially different starting position from most cloud services, where the
-hard part is remembering to deny. Here the hard part is remembering to allow, and an
-agent that appears broken in production is more often missing a binding than
-misconfigured.
+Most cloud services make you remember to deny access. This one makes you remember to
+allow it, and an agent that appears broken in production is more often missing a binding
+than misconfigured.
 
-![Four sequential gates: identity, registry, policy, and content. Any failure short-circuits to deny and is written to audit logs](/diagrams/vertex-agent-default-deny.svg "Figure 2 — Every call is evaluated in order. A failure at any gate stops execution before the tool runs.")
+![Four sequential gates: identity, registry, policy, and content. Any failure short-circuits to deny and is written to audit logs](/diagrams/vertex-agent-default-deny.svg "Figure 2: Every call is evaluated in order. A failure at any gate stops execution before the tool runs.")
 
 The order matters for incident response. Identity failures and policy failures look
 identical to the user ("the agent stopped working") but produce different audit entries.
@@ -75,11 +74,12 @@ If you are on call for an agent, the first question is which gate closed.
 
 Two practical notes:
 
-- **Ingress and egress are both governed.** Client-to-agent traffic is authenticated and
+- Ingress and egress are both governed. Client-to-agent traffic is authenticated and
   screened; agent-to-anywhere traffic is checked against the registry and IAM before it
   leaves. A compromised agent cannot simply call out to an unregistered endpoint.
-- **MCP traffic is inspected at the JSON-RPC layer.** The gateway extracts tool names and
-  method attributes, which is what makes per-tool policy possible rather than per-server.
+- MCP traffic is inspected at the JSON-RPC layer. The gateway extracts tool names and
+  method attributes, which is what makes per-tool policy possible instead of per-server
+  policy.
 
 ## Agent Identity is the load-bearing control
 
@@ -89,7 +89,7 @@ An agent identity is a principal with a very specific shape:
 principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID
 ```
 
-It is SPIFFE-based, tied to the agent's resource ID, and independent of the framework you
+It is SPIFFE-based, bound to the agent's resource ID, and independent of the framework you
 used to build the agent. Google auto-provisions an x509 certificate with the same
 identity.
 
@@ -111,28 +111,28 @@ see a broad role on an agent principal, that is the finding.
 **3. Agent-to-agent calls need a narrower role than the default advice.** For A2A
 delegation, the docs recommend a custom role containing only
 `aiplatform.reasoningEngines.query` and `aiplatform.reasoningEngines.get`, bound to the
-target agent's resource — not a project-wide grant. They also recommend an IAM deny
+target agent's resource, not a project-wide grant. They also recommend an IAM deny
 policy for `reasoningEngines.create`, `.delete`, and `.update` across all agent
 principals, so a compromised agent cannot manage its peers.
 
 That deny policy is the control most teams skip. It costs one policy and closes the
 lateral-movement path that matters most in a multi-agent system.
 
-## The CI/CD trap nobody mentions in the overview
+## Redeploys create a new principal
 
-Here is the failure mode that will bite a mature team, not a prototype.
+Mature teams hit this failure mode; prototypes rarely do.
 
 Every deployment creates a new `reasoningEngines` resource with a new ID, which means a
 **new principal**. IAM bindings attached to the previous principal are not inherited.
 The docs say this directly, and then describe the consequence: automated pipelines that
-delete and recreate agents — blue-green deploys, ephemeral test environments, Terraform
-workflows — can experience silent runtime access loss.
+delete and recreate agents (blue-green deploys, ephemeral test environments, Terraform
+workflows) can experience silent runtime access loss.
 
-Silent is the operative word. The deploy succeeds. The agent starts. The first tool call
-returns a permission error, or worse, the agent reports success while quietly failing to
-retrieve anything.
+What the docs call silent access loss looks like this: the deploy succeeds and the agent
+starts. Then the first tool call returns a permission error, or worse, the agent reports
+success while retrieving nothing.
 
-![Before a redeploy, agent v1 has principal A with IAM bindings. After, agent v2 has principal B with no inherited bindings](/diagrams/vertex-agent-identity-churn.svg "Figure 3 — Bindings follow the principal, not the agent. A redeploy is a new principal with an empty permission set.")
+![Before a redeploy, agent v1 has principal A with IAM bindings. After, agent v2 has principal B with no inherited bindings](/diagrams/vertex-agent-identity-churn.svg "Figure 3: Bindings follow the principal, not the agent. A redeploy is a new principal with an empty permission set.")
 
 The fix is to treat identity binding as a post-deploy step:
 
@@ -147,10 +147,11 @@ rather than constructing it from assumptions.
 
 ## Data-plane controls are not uniform
 
-This is the part I would put in front of a security reviewer before any architecture
-diagram. The controls differ by component, and the differences are not cosmetic.
+I would put the data-plane controls in front of a security reviewer before any
+architecture diagram. The controls differ by component, and the differences are not
+cosmetic.
 
-![Coverage matrix: Agent Platform supports all four controls; RAG Engine supports only VPC-SC; Vector Search supports residency and VPC-SC](/diagrams/vertex-agent-controls-matrix.svg "Figure 4 — Security control coverage by component. A blank cell is a gap you have to design around, not a documentation omission.")
+![Coverage matrix: Agent Platform supports all four controls; RAG Engine supports only VPC-SC; Vector Search supports residency and VPC-SC](/diagrams/vertex-agent-controls-matrix.svg "Figure 4: Security control coverage by component. A blank cell is a gap you have to design around, not a documentation omission.")
 
 | Component | Data residency (at rest) | CMEK | VPC-SC | Access Transparency |
 |---|---|---|---|---|
@@ -158,18 +159,16 @@ diagram. The controls differ by component, and the differences are not cosmetic.
 | RAG Engine | No | No | Yes | No |
 | Vector Search | Yes | No | Yes | No |
 
-Read that carefully:
-
-- **If you need CMEK, RAG Engine is not the answer.** Its corpus and retrieval path do
+- If you need CMEK, RAG Engine is not the answer. Its corpus and retrieval path do
   not support customer-managed keys in that table. You either accept Google-managed keys
   for that component or move retrieval to a store that does support them.
-- **If you need data residency, RAG Engine and Vector Search diverge.** Vector Search
+- If you need data residency, RAG Engine and Vector Search diverge. Vector Search
   meets the at-rest commitment; RAG Engine does not, per the same table.
-- **VPC-SC is the one control that holds across all three.** That makes it the floor of
+- VPC-SC is the one control that holds across all three. That makes it the floor of
   the posture, not the ceiling.
 
-And the caveat that overrides everything: **security controls are not supported for
-preview models.** A preview model in the path moves that workload out of the guarantees
+And the caveat that overrides everything: security controls are not supported for
+preview models. A preview model in the path moves that workload out of the guarantees
 above. For a regulated deployment, pin to generally available models and treat a preview
 dependency as an architectural exception that needs sign-off.
 
@@ -198,7 +197,7 @@ gcloud network-services agent-gateways import my-agent-gateway \
   --source=my-agentgateway.yaml
 ```
 
-The command group exposes `list`, `describe`, `export`, `import`, and `delete` — there is
+The command group exposes `list`, `describe`, `export`, `import`, and `delete`; there is
 no `create`. Gateway configuration is imported from YAML, which is the right shape for
 version control and the wrong shape if you expected a one-liner.
 
@@ -206,7 +205,7 @@ version control and the wrong shape if you expected a one-liner.
 
 **1. Preview models silently opt you out.** This is the biggest one. A team can configure
 CMEK, put the agent behind the gateway, scope IAM perfectly, and then route one call to a
-preview model that does not carry those controls. Controls attach to models, not just to
+preview model that does not carry those controls. Controls attach to models as well as to
 projects, and the table is per-model.
 
 **2. RAG Engine is the weak link in a CMEK story.** Most agent architectures have a
@@ -223,34 +222,34 @@ principal string to change on every deploy.
 
 If I were standing this up from scratch, the sequence would be:
 
-1. **Turn on Agent Identity for every deployed agent.** Do not start with service
+1. Turn on Agent Identity for every deployed agent. Do not start with service
    accounts and migrate later. The identity is the anchor for everything else.
-2. **Put the gateway in the path before the first tool call.** A gateway added after
+2. Put the gateway in the path before the first tool call. A gateway added after
    launch is a retrofit, and retrofits miss egress paths.
-3. **Register destinations, then grant per-destination access.** Default deny means the
+3. Register destinations, then grant per-destination access. Default deny means the
    registry is the allowlist; do not grant project-wide `aiplatform.user` to make errors
    go away.
-4. **Add the deny policy for agent management operations.** `reasoningEngines.create`,
+4. Add the deny policy for agent management operations. `reasoningEngines.create`,
    `.delete`, and `.update` denied for all agent principals.
-5. **Enable Model Armor on the gateway.** Prompt injection and sensitive-data screening
+5. Enable Model Armor on the gateway. Prompt injection and sensitive-data screening
    belong at the enforcement point, not in a system prompt.
-6. **Decide the CMEK story per component, not per project.** Agent Platform yes; check
+6. Decide the CMEK story per component, not per project. Agent Platform yes; check
    RAG Engine and Vector Search explicitly.
-7. **Automate post-deploy identity binding.** Read `effectiveIdentity`, bind, verify.
-8. **Map principal → agent in your SIEM.** Treat a new principal as a deploy event, not
+7. Automate post-deploy identity binding. Read `effectiveIdentity`, bind, verify.
+8. Map principal → agent in your SIEM. Treat a new principal as a deploy event, not
    a new threat actor.
 
 That ordering is deliberate: each step depends on the previous one, and skipping to
 policy before identity gives you a gateway that cannot attribute what it is allowing.
 
-## Frequently Asked Questions
+## Questions buyers ask
 
 ### Is Vertex AI Agent Builder still a product?
 
 The documentation now presents the capability as **Gemini Enterprise Agent Platform**, an
 evolution of Vertex AI, with an official page describing name changes from Vertex AI. If
-you are scoping an assessment, scope the platform components — Agent Identity, Registry,
-Gateway, Runtime, Sessions, Memory Bank — rather than the old product name.
+you are scoping an assessment, scope the platform components (Agent Identity, Registry,
+Gateway, Runtime, Sessions, Memory Bank) instead of the old product name.
 
 ### Does Agent Gateway replace VPC Service Controls?
 
@@ -273,13 +272,13 @@ Only if your compliance regime requires customer-managed keys. If it does, check
 component separately: the platform supports it, RAG Engine and Vector Search do not, per
 the current security controls table.
 
-## The short version
+## The short answer
 
-The rename is a signal, not a distraction. Gemini Enterprise Agent Platform moves the
-unit of security from the project to the agent, and from allow-by-default to deny-by-
-default. That is the right direction, and it changes what an assessment should look for:
-principals instead of service accounts, registry entries instead of network rules, and
-per-model control coverage instead of per-project assumptions.
+The rename tracks a real change in the control plane. Gemini Enterprise Agent Platform
+moves the unit of security from the project to the agent, and from allow-by-default to
+deny-by-default. The direction is right, and it changes what an assessment should look
+for: principals instead of service accounts, registry entries in place of network rules,
+and per-model control coverage rather than per-project assumptions.
 
 The three things I would verify before signing anything: no preview models in the
 production path, no CMEK requirement routed through RAG Engine, and a pipeline that
@@ -287,6 +286,6 @@ re-binds IAM after every deploy. Those are the places where a correct diagram an
 working system diverge.
 
 If you are working through that for a regulated deployment, [the engagement
-model](/services) is where we usually start — and the same authority-boundary thinking
+model](/services) is where we usually start. The same authority-boundary thinking
 applies whether the agent runs on Google Cloud or anywhere else, as I wrote about in
 [bounding an agent's authority](/insights/ai-powered-security-agents).

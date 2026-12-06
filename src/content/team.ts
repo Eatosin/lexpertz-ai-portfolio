@@ -5,7 +5,7 @@ export const team: TeamMemberSurface[] = [
     slug: "owadokun-tosin-tobi",
     name: "Owadokun Tosin Tobi",
     role: "Founder & Lead AI Engineer",
-    bio: "Physics undergraduate turned AI Architect. I bridge theoretical physics and production MLOps — building deterministic multi-agent LangGraph systems, physics-informed anomaly detection, and enterprise RAG pipelines that don't hallucinate. My work spans autonomous content agents (NewsAgent Pro), deepfake audio detection (Spectre), quant arbitrage engines (PolyMind), and self-healing MLOps (Sentinel). I don't just use AI — I architect the intelligence behind it.",
+    bio: "I studied physics and now build production AI systems. Most of my work is making model output checkable: deterministic LangGraph agents, drift detection tuned to each feature, and retrieval pipelines that cite their sources. Open-source projects include NewsAgent Pro, Spectre, PolyMind, and Sentinel. I write the system, then hand over the tests that keep it honest.",
     avatar: "/founder.jpg",
     socials: {
       github: "https://github.com/Eatosin",

@@ -21,11 +21,11 @@ export type ChartPoint = {
 export const featuredStats = {
   heading: "Proof over promises.",
   highlight:
-    "Every system we ship is scored the way your stakeholders will audit it — retrieval latency, source fidelity, and uptime. The numbers behind the hero.",
+    "Every system is scored on the numbers your stakeholders will ask about: retrieval latency, source fidelity, and uptime.",
   stats: [
     { label: "p95 Retrieval Latency", value: "0.9s" },
     { label: "Sources Cited per Answer", value: "4" },
-    { label: "RAG Pipelines in Production", value: "250+" },
+    { label: "Citation granularity", value: "Line-level" },
     { label: "Uptime Guarantee", value: "99.9%" },
   ] satisfies FeaturedStat[],
   chart: [

@@ -9,7 +9,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:humanize": "node .dsh/bin/humanize-scan.mjs --strict",
+    "check:humanize:site": "node .dsh/bin/humanize-scan.mjs --site --strict"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

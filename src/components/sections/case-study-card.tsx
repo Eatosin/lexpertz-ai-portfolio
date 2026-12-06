@@ -55,14 +55,14 @@ export function CaseStudiesPreview() {
       <Container>
         <div className="mb-10 flex flex-col gap-4">
           <Badge variant="outline" className="w-fit">
-            Engineered Intelligence
+            Selected work
           </Badge>
           <h2 className="heading-section">
-            Deployment-ready AI architectures.
+            Systems that left the notebook.
           </h2>
           <p className="max-w-2xl text-lg text-muted-foreground">
-            From autonomous agents to high-frequency quant engines — every
-            project is open-source and production-tested.
+            Autonomous agents, retrieval pipelines, drift detection, and a quant
+            filter. The code is public, and the numbers come from each build.
           </p>
         </div>
         <FadeIn>

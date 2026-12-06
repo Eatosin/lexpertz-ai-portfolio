@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description:
-    "Book a discovery call. No bots, no salespeople — we answer within a business day.",
+    "Book a discovery call. A person answers within a business day.",
   path: "/contact",
 });
 

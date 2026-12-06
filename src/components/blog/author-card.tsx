@@ -42,8 +42,8 @@ export function AuthorCard({ className }: { className?: string }) {
         <p className="text-sm text-muted-foreground">{author.role}</p>
 
         <p className="mt-3 text-sm text-muted-foreground">
-          I build production AI systems — RAG, agents, and the evaluation
-          harnesses that keep them honest. Follow along for the next one.
+          I build production AI systems and the evaluation harnesses that keep
+          them honest. Follow along for the next one.
         </p>
 
         <div className="mt-4 flex flex-wrap gap-3">

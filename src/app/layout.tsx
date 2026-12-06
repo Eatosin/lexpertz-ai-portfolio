@@ -32,8 +32,7 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const homeTitle =
-  "Lexpertz AI — proof-first AI systems for RAG, agents, and audit";
+const homeTitle = "Lexpertz AI: AI systems that can prove what they did";
 
 export const viewport: Viewport = {
   themeColor: [

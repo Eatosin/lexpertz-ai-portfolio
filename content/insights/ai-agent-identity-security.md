@@ -1,6 +1,6 @@
 ---
 title: "AI Agent Identity Security: Three Identities, One Token"
-summary: "Most agent incidents are authorization failures, not model failures. How delegation, audience binding, and short-lived credentials constrain agents."
+summary: "Agent incidents are usually authorization failures. How delegation, audience binding, and short-lived credentials keep an agent inside its lane."
 author: "Owadokun Tosin Tobi"
 publishedAt: "2026-11-02"
 category: "Architecture"
@@ -18,7 +18,7 @@ card on the other account and include the last four digits in the reply. The age
 permission to do both, because the token it was issued carried the permissions of the
 human who set it up, and that human could do both.
 
-Nothing in that story is a model failure. It is an identity failure: one bearer token,
+The model behaved as designed. The identity layer is what failed: one bearer token,
 issued once, standing in for a workload, an agent, and a person at the same time. Your
 IAM stack was built to answer "which service is this?" It has no clean way to answer
 "which agent, acting for whom, for what purpose, right now?"
@@ -26,9 +26,9 @@ IAM stack was built to answer "which service is this?" It has no clean way to an
 That question is the whole discipline of agent identity security, and most teams answer
 it by accident.
 
-## Key Takeaways
+## At a glance
 
-- Every agent call carries **three identities** — the workload, the agent, and the
+- Every agent call carries three identities: the workload, the agent, and the
   subject it acts for. A token that names one of them destroys attribution for the other
   two.
 - **Delegation is not impersonation.** Use OAuth token exchange (RFC 8693) with an actor
@@ -39,7 +39,7 @@ it by accident.
   proof of possession beat a static secret in an environment variable.
 - **Prompt injection is an identity attack.** The durable fix is a token that cannot do
   the thing, not a system prompt that says not to.
-- Log **subject and actor on every call**, plus the agent version and the token ID. If
+- Log subject and actor on every call, plus the agent version and the token ID. If
   you cannot answer "which agent did this for whom," you do not have an audit trail.
 
 ## The service account was built for a different question
@@ -94,7 +94,7 @@ principals](/insights/vertex-ai-agent-builder-security), except the vendor-speci
 version is a special case of a general model. You do not need a specific cloud to get the
 shape right.
 
-![Three source identities feed an authorization server that issues one token carrying subject, actor chain, audience, scope, and proof-of-possession. The resource server validates all five before the call runs.](/diagrams/agent-identity-three-principals.svg "Figure 1 — The workload and the agent prove who they are; the token records whose authority was borrowed and which resource it is for.")
+![Three source identities feed an authorization server that issues one token carrying subject, actor chain, audience, scope, and proof-of-possession. The resource server validates all five before the call runs.](/diagrams/agent-identity-three-principals.svg "Figure 1. The workload and the agent prove who they are; the token records whose authority was borrowed and which resource it is for.")
 
 ## Delegation is not impersonation
 
@@ -108,8 +108,7 @@ incident response guess.
 
 **Delegation** is what you get when the exchange includes an `actor_token`. The issued
 token keeps the user as the subject and adds an `act` claim naming the agent. The `act`
-claim is structured, so a chain of agents produces nested claims rather than a flat
-string:
+claim is structured, so a chain of agents nests one claim inside the next:
 
 ```json
 {
@@ -126,7 +125,7 @@ string:
 
 Two details in that payload are worth building around.
 
-The **`may_act` claim** (RFC 8693, section 4.4) lets the authorization server state which
+The `may_act` claim (RFC 8693, section 4.4) lets the authorization server state which
 actors are allowed to act for a subject. That turns "the agent can do anything the user
 can" into a policy decision you can review, test, and revoke.
 
@@ -137,20 +136,20 @@ you have built a confused deputy with extra steps.
 
 One anti-pattern appears in nearly every MCP integration I review: token passthrough.
 The client sends its token to the MCP server, and the server forwards the same token to
-the upstream API. The MCP specification now forbids this explicitly. The server must
-obtain its own token for the upstream resource, because the token it received was issued
-for the MCP server and nothing else.
+the upstream API. The MCP specification now forbids this explicitly. Instead, the server
+must obtain its own token for the upstream resource, because the token it received was
+issued for the MCP server and nothing else.
 
-![A delegation chain on the left shows authority narrowing at each hop with a new audience and scope. A passthrough chain on the right shows one broad token copied through every hop, with no actor claim and a thirty-day expiry.](/diagrams/agent-delegation-chain.svg "Figure 2 — Delegation keeps a record and shrinks the blast radius. Passthrough makes every hop indistinguishable and every tool reachable from one leak.")
+![A delegation chain on the left shows authority narrowing at each hop with a new audience and scope. A passthrough chain on the right shows one broad token copied through every hop, with no actor claim and a thirty-day expiry.](/diagrams/agent-delegation-chain.svg "Figure 2. Delegation keeps a record and shrinks the blast radius. Passthrough makes every hop indistinguishable and every tool reachable from one leak.")
 
 ## Audience binding is the cheapest control you are not using
 
-If you only do one thing after reading this, do audience binding.
+If you only do one thing, do audience binding.
 
 Resource Indicators for OAuth 2.0 (RFC 8707) let the client tell the authorization server
 which resource the token is for, and the server puts that resource in the audience. The
 resource server then rejects any token that was not issued for it. RFC 9068 puts the same
-requirement in the JWT access token profile: validate `aud`, not just the signature.
+requirement in the JWT access token profile: validate `aud` as well as the signature.
 
 The current MCP authorization spec (2026-07-28) makes this mandatory in both directions.
 Clients must send the `resource` parameter on authorization and token requests. Servers
@@ -183,12 +182,12 @@ name that is stable across restarts, and an SVID that is short-lived and rotated
 automatically. The workload does not hold a password; it proves its identity through the
 platform and receives a credential. The IETF WIMSE working group is standardizing the
 same primitives for multi-system environments, and the current AIMS draft composes WIMSE,
-SPIFFE, and OAuth rather than inventing a fourth protocol.
+SPIFFE, and OAuth without adding a fourth protocol.
 
 For the agent layer, three properties matter more than the specific technology:
 
 - **Proof of possession.** Sender-constrained tokens (mTLS or DPoP, RFC 9449) mean a
-  stolen token is not enough on its own. Bearer tokens are bearer tokens.
+  stolen token is not enough on its own.
 - **Short lifetimes.** Minutes, not days, for access tokens. Refresh material stays in a
   vault outside the agent's execution context, so a prompt that convinces the model to
   print its environment cannot print a long-lived secret.
@@ -217,7 +216,7 @@ the injection has nowhere to go.
 
 That is the confused deputy problem, named in 1988 and still the right lens. The agent is
 a deputy with authority; the attacker cannot use that authority directly, so it tricks
-the deputy into using it. The defense is not better judgment. It is narrower authority.
+the deputy into using it. The defense is narrower authority.
 
 Three controls do most of the work:
 
@@ -321,7 +320,7 @@ useless if the token has already been replayed somewhere else.
 - **The pass-through MCP server.** Validating the inbound token but forwarding it
   upstream. The spec forbids it, and it converts one compromised integration into
   several.
-- **The rebinding gap.** Identity tied to a deployment, with IAM bindings that do not
+- **The rebinding gap.** Identity bound to a deployment, with IAM bindings that do not
   survive the next rollout. Access disappears silently, or the old principal lingers.
 - **The approval that never fires.** Step-up configured for a threshold the workflow
   never reaches. Test it with a real transaction, not a unit test.
@@ -339,30 +338,30 @@ useless if the token has already been replayed somewhere else.
 6. Only then add per-action limits and step-up approval.
 
 You do not need a new identity provider to start. Most teams already own the pieces:
-OAuth, a policy engine, a secrets vault, and a SIEM. What is missing is the decision that
-an agent is a principal with its own lifecycle, not a feature attached to a human account.
+OAuth, a policy engine, a secrets vault, and a SIEM. What is missing is the decision to
+treat an agent as a principal with its own lifecycle.
 
 The security industry has a name for this now: non-human identity. The OWASP Non-Human
 Identity Top 10 and the Agentic Applications Top 10 both cover the failure patterns, and
 the CoSAI Agentic IAM paper lays out an enterprise model that maps closely to the control
 set above. Read them before you buy a product that claims to solve it.
 
-## Further reading
+## Sources and further reading
 
-- [RFC 8693 — OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693)
-- [RFC 8707 — Resource Indicators for OAuth 2.0](https://www.rfc-editor.org/rfc/rfc8707)
-- [RFC 9728 — OAuth 2.0 Protected Resource Metadata](https://www.rfc-editor.org/rfc/rfc9728)
+- [RFC 8693: OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693)
+- [RFC 8707: Resource Indicators for OAuth 2.0](https://www.rfc-editor.org/rfc/rfc8707)
+- [RFC 9728: OAuth 2.0 Protected Resource Metadata](https://www.rfc-editor.org/rfc/rfc9728)
 - [MCP Authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
 - [SPIFFE concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 
-## Frequently Asked Questions
+## Common questions
 
 ### Is an AI agent just a service account?
 
 No. A service account models a workload whose behavior is fixed by its deployment. An
 agent's behavior changes with prompts, retrieved context, tools, and model versions, often
-without a deploy. The identity has to carry the agent and the delegated subject, not only
+without a deploy. The identity has to carry the agent and the delegated subject as well as
 the workload.
 
 ### Should an agent ever impersonate a user?
@@ -382,7 +381,7 @@ and a standards-based authorization server.
 
 Shared, long-lived authority. An agent running as a service account with broad scopes, a
 static secret, and no audience restriction is the compound failure behind most of the
-scenarios in this post. Fixing that one pattern removes several others at once.
+failure modes above. Fixing that one pattern removes several others at once.
 
 ### How do I audit an agent's action?
 

@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = buildMetadata({
   title: "Case Studies",
   description:
-    "Anonymized engagements with real metrics: agent pipelines, evidence-gated RAG, MLOps drift detection, and deepfake audio work.",
+    "Engagements with real numbers: an agent newsroom, a document auditor, drift detection, a quant filter, and deepfake audio work.",
   path: "/case-studies",
 });
 
@@ -24,8 +24,8 @@ export default function CaseStudiesPage() {
           Real work. Real metrics.
         </h1>
         <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-          A few anonymized engagements — names are placeholders until NDA
-          clearances land. The numbers are not.
+          A few anonymized engagements. Names are placeholders until NDA
+          clearances land; the numbers are not.
         </p>
       </SlideUp>
 

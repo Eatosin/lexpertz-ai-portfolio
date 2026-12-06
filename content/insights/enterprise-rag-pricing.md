@@ -1,6 +1,6 @@
 ---
 title: "Enterprise RAG Pricing: What You Are Actually Buying"
-summary: "RAG pricing is a stack of meters, not a licence. What 2026 quotes charge for, the hidden line items, and the unit economics to compare before you sign."
+summary: "RAG quotes are a stack of meters. What 2026 pricing charges for, the hidden line items, and the unit economics to compare before you sign."
 author: "Owadokun Tosin Tobi"
 publishedAt: "2026-11-25"
 category: "Strategy"
@@ -9,18 +9,19 @@ tags: ["rag", "pricing", "procurement", "enterprise-search", "ai-costs"]
 ---
 
 Ask three vendors for an enterprise RAG quote and you will get three documents
-that look nothing alike. One is a seat price. One is a consumption schedule. One
-is a platform fee, a connector list, and a services estimate stapled together.
+that look nothing alike. One is a seat price, another a consumption schedule, and
+the third a platform fee, a connector list, and a services estimate stapled
+together.
 
 Comparing the top-line numbers is like comparing a train ticket to a fuel bill.
-The units are different, the risk is different, and the cheapest-looking option
-can be the most expensive system in production.
+The units and the risks differ, and the cheapest-looking option can be the most
+expensive system in production.
 
 This is a guide to the five meters that make up the bill, the 2026 public price
 anchors worth knowing, and the unit economics that let you compare a seat-priced
 assistant with a consumption-priced retrieval platform without guessing.
 
-## Key Takeaways
+## What to know before you compare
 
 - **Enterprise RAG has five cost meters:** access, ingestion, retrieval,
   generation, and delivery. A quote that shows only one of them is incomplete.
@@ -30,13 +31,14 @@ assistant with a consumption-priced retrieval platform without guessing.
 - **Cost per seat is the wrong denominator.** A $30 seat that answers 40 questions
   a month is expensive; a consumption bill that answers 400,000 is not. Compare
   cost per verified answer.
-- **The biggest first-year line is often delivery,** not the platform: identity,
-  connectors, permissions, evaluation, security review, and content cleanup.
+- **Delivery is often the biggest first-year line.** Identity, connectors,
+  permissions, evaluation, security review, and content cleanup usually outweigh
+  the platform fee.
 - **Ask for three quotes at three volumes and two seat counts.** A pilot price is
   not a production price, and an overage example is worth more than a discount.
-- **A permission failure is a cost event.** The cheapest system that leaks a
-  document is not cheap. Run the [permission test](/resources/rag-permission-test-kit)
-  before you negotiate.
+- **A permission failure is a cost event.** A system that leaks a document is not
+  cheap, however low the quote. Run the
+  [permission test](/resources/rag-permission-test-kit) before you negotiate.
 
 ## Why RAG pricing is hard to compare
 
@@ -59,12 +61,12 @@ The same word also means different things across vendors:
   cap.
 
 That ambiguity is not accidental. It makes the top-line quote hard to compare and
-the overage easy to miss. The fix is to price the stack, not the logo.
+the overage easy to miss. The fix is to price every meter in the stack.
 
 McKinsey's [2026 State of AI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
 found that about one in five organizations say AI operating costs, including
-tokens, have constrained their use. The constraint is not only the model bill. It
-is the cost of running the whole retrieval and delivery layer.
+tokens, have constrained their use. The constraint is broader than the model
+bill: it includes the cost of running the whole retrieval and delivery layer.
 
 ## The five meters
 
@@ -85,9 +87,8 @@ when it does not appear on an invoice.
 
 ## What the 2026 public prices actually look like
 
-The table below uses published list prices and public pricing mechanics checked on
-25 November 2026. It is not a quote, and it is not a ranking. It is a map of the
-meters.
+The figures come from published list prices and public pricing mechanics checked
+on 25 November 2026. They map the meters. None is a vendor quote or a ranking.
 
 | Vendor | Public anchor | Pricing shape | What it tells you |
 |---|---|---|---|
@@ -103,15 +104,15 @@ meters.
 
 Two patterns matter more than any single number.
 
-**Seat-priced assistants are trying to become platforms.** Microsoft and Google
-both sell a seat that includes a set of agent and retrieval capabilities, then
-meter the usage that goes beyond the included allowance. The seat is predictable;
-the usage is not.
+Seat-priced assistants are trying to become platforms. Microsoft and Google both
+sell a seat that includes a set of agent and retrieval capabilities, then meter
+the usage that goes beyond the included allowance. The seat is predictable; the
+usage is not.
 
-**Retrieval platforms are trying to become infrastructure.** Azure, Vectara, and
-Onyx price storage, queries, and compute because that is what they operate. The
-platform fee is only the beginning of the bill; the data and the delivery work are
-the rest.
+Retrieval platforms are trying to become infrastructure. Azure, Vectara, and Onyx
+price storage, queries, and compute because that is what they operate. The
+platform fee is only the beginning of the bill; the data and the delivery work
+are the rest.
 
 ## Why cost per seat fails
 
@@ -154,57 +155,58 @@ that is a finding.
 The platform quote is the part procurement can see. The rest of the bill lives in
 the gaps between teams.
 
-**Implementation and integration.** Connectors, identity, ACL mapping, chunking,
-retrieval tuning, and the evaluation harness. On a messy estate, this is often
-the largest first-year line. Ask for a fixed scope and a named owner, not a
+Implementation and integration covers connectors, identity, ACL mapping,
+chunking, retrieval tuning, and the evaluation harness. On a messy estate, this is
+often the largest first-year line. Ask for a fixed scope and a named owner, not a
 discovery phase with a daily rate.
 
-**Permissions and identity.** Query-time checks, group sync, deprovisioning, and
-revocation. This is not a one-time configuration. It is a test you have to run
+Permissions and identity covers query-time checks, group sync, deprovisioning,
+and revocation. This is not a one-time configuration; it is a test you run
 whenever the connector, identity model, or index changes. The
 [four-persona permission test](/insights/rag-permission-test) is the cheapest way
 to find out what the quote did not include.
 
-**Content cleanup.** RAG does not reconcile contradictory policies. It retrieves
-them faster. If the corpus has three versions of the returns policy, the project
-needs an owner for the corpus before it needs a bigger model.
+Content cleanup is where contradictory policies surface, because RAG does not
+reconcile them; it retrieves them faster. If the corpus has three versions of the
+returns policy, the project needs an owner for the corpus before it needs a bigger
+model.
 
-**Evaluation.** A golden set, labeling, regression tests, red teaming, and a
-review process. Evaluation is not a one-time pilot artifact; it is how you keep
-the system honest after go-live.
+Evaluation needs a golden set, labeling, regression tests, red teaming, and a
+review process. It is not a one-time pilot artifact; it is how you keep the system
+honest after go-live.
 
-**Observability.** Retrieval traces, citation checks, abstention rates, latency,
-and cost dashboards. Without them, you cannot tell a quality regression from a
-pricing change.
+Observability covers retrieval traces, citation checks, abstention rates,
+latency, and cost dashboards. Without them, you cannot tell a quality regression
+from a pricing change.
 
-**Security and compliance.** Penetration testing, data residency, DLP, audit
-evidence, and incident response. These costs are real, and they do not disappear
-because the vendor says "SOC 2."
+Security and compliance covers penetration testing, data residency, DLP, audit
+evidence, and incident response. These costs do not disappear because the vendor
+says "SOC 2."
 
-**Connector maintenance.** Every connector has an API, a rate limit, a schema,
-and an owner. Count the owners before you count the connectors.
+Connector maintenance: every connector has an API, a rate limit, a schema, and an
+owner. Count the owners before you count the connectors.
 
-**Exit.** Data export, index rebuild, contract termination, and the cost of moving
-to another system. Ask for the exit plan before you sign the entry plan.
+Exit costs include data export, index rebuild, contract termination, and the cost
+of moving to another system. Ask for the exit plan before you sign the entry plan.
 
 ## A three-year model you can fill in
 
-The table below is an illustrative model, not a quote. It assumes a 1,000-person
-company with 250 knowledge workers, 2 million documents, 300,000 queries a month,
-and 60% of queries producing a verified answer (180,000). Implementation is
-amortized over 36 months for the monthly view.
+The model assumes a 1,000-person company with 250 knowledge workers, 2 million
+documents, 300,000 queries a month, and 60% of queries producing a verified answer
+(180,000). It is an illustrative model, not a quote. Implementation is amortized
+over 36 months for the monthly view.
 
 | Line | Low | High | Assumption |
 |---|---:|---:|---|
-| Seats | $5,250/mo | $7,500/mo | 250 seats at $21–$30 |
+| Seats | $5,250/mo | $7,500/mo | 250 seats at $21 to $30 |
 | Platform and retrieval | $1,000/mo | $5,000/mo | Managed platform or cloud retrieval |
 | Ingestion and connectors | $500/mo | $2,000/mo | 2M documents, multiple sources |
 | Generation | $600/mo | $6,000/mo | 300k queries, model-dependent |
 | Support and operations | $2,000/mo | $8,000/mo | Internal owner plus vendor support |
-| **Monthly subtotal** | **$9,350** | **$28,500** | Before implementation |
-| Implementation amortized | $1,389/mo | $4,167/mo | $50K–$150K over 36 months |
-| **Total monthly** | **$10,739** | **$32,667** | Illustrative |
-| **Cost per verified answer** | **~$0.06** | **~$0.18** | 180,000 verified answers/month |
+| **Monthly subtotal** | $9,350 | $28,500 | Before implementation |
+| Implementation amortized | $1,389/mo | $4,167/mo | $50K to $150K over 36 months |
+| **Total monthly** | $10,739 | $32,667 | Illustrative |
+| **Cost per verified answer** | ~$0.06 | ~$0.18 | 180,000 verified answers/month |
 
 Year one is cash-heavier because implementation is not amortized in the bank
 account:
@@ -213,8 +215,8 @@ account:
 |---|---:|---:|
 | 12 months of subtotal | $112,200 | $342,000 |
 | Implementation | $50,000 | $150,000 |
-| **Year-one cash** | **$162,200** | **$492,000** |
-| **Cost per verified answer** | **~$0.08** | **~$0.23** |
+| **Year-one cash** | $162,200 | $492,000 |
+| **Cost per verified answer** | ~$0.08 | ~$0.23 |
 
 The model is more useful than a vendor total because you can change the
 assumptions. Double the queries and the seat line may not move; double the seats
@@ -237,8 +239,8 @@ a quote that only covers the pilot.
 
 For each scenario, require:
 
-- a three-year total, not just year one;
-- the rate card, not only the discounted total;
+- a three-year total instead of a one-year figure;
+- the rate card alongside the discounted total;
 - an overage example at 120% of the quoted volume;
 - the cost of 100 connectors, or a clear per-connector schedule;
 - identity, permission sync, and revocation in scope;
@@ -253,42 +255,42 @@ A, you are looking at a pilot promotion, not a production price.
 
 ## Contract traps
 
-**Seat plus usage double dip.** A seat includes some usage, then charges again for
-the usage that makes the product useful. Ask what is included at the seat tier and
-what the overage rate is.
+Seat plus usage is a double dip: a seat includes some usage, then charges again
+for the usage that makes the product useful. Ask what is included at the seat tier
+and what the overage rate is.
 
-**Minimums and true-ups.** A three-year commitment with an annual true-up can
-convert a small pilot into a large liability. Ask what happens if you deploy 60%
-of the committed seats.
+Minimums and true-ups: a three-year commitment with an annual true-up can convert
+a small pilot into a large liability. Ask what happens if you deploy 60% of the
+committed seats.
 
-**Auto-renewal and escalation.** A multi-year discount can be eaten by an annual
+Auto-renewal and escalation: a multi-year discount can be eaten by an annual
 uplift. Get the renewal cap and the notice window in writing.
 
-**"Unlimited" with a fair-use ceiling.** Unlimited fast search is not unlimited
+"Unlimited" with a fair-use ceiling: unlimited fast search is not unlimited
 premium reasoning. Ask which model tier, which user, and which weekly cap.
 
-**Connector counting.** Per connector, per source, per instance, or per user? A
+Connector counting: per connector, per source, per instance, or per user? A
 "connector" can be a production integration or a folder.
 
-**Storage definitions.** Raw documents, extracted text, vectors, metadata, and
-traces may be metered differently. Ask what is excluded and what is replicated.
+Storage definitions: raw documents, extracted text, vectors, metadata, and traces
+may be metered differently. Ask what is excluded and what is replicated.
 
-**Model pass-through.** If the vendor routes to third-party models, who absorbs a
+Model pass-through: if the vendor routes to third-party models, who absorbs a
 price increase? Ask for notice, a cap, or the right to switch models.
 
-**Pilot credits.** A generous pilot can convert into a production bill with no
+Pilot credits: a generous pilot can convert into a production bill with no
 carryover. Ask how credits convert and when they expire.
 
-**Exit.** Ask for the data export format, the per-document metadata, and the
-deletion certificate. A system you cannot leave is a system you do not control.
+Exit: ask for the data export format, the per-document metadata, and the deletion
+certificate. A system you cannot leave is a system you do not control.
 
 ## How to compare without a spreadsheet food fight
 
 Normalize every quote to the same three numbers:
 
-1. **Three-year total cost of ownership** at Scenario B.
-2. **Cost per verified answer** at your real volume.
-3. **Cost per business outcome** for the use case: resolved ticket, document
+1. Three-year total cost of ownership at Scenario B.
+2. Cost per verified answer at your real volume.
+3. Cost per business outcome for the use case: resolved ticket, document
    reviewed, audit finding closed, or cycle-time reduction.
 
 Then score the non-cost dimensions separately:
@@ -321,7 +323,7 @@ other side of the equation: how to prove the capacity and cycle-time gains that
 justify the bill. A cost model without an outcome model is just a cheaper way to
 lose money.
 
-## Frequently Asked Questions
+## Questions buyers ask
 
 ### Is RAG cheaper than fine-tuning?
 
@@ -362,7 +364,7 @@ Set per-user and per-agent budgets, route routine queries to cheaper models, cac
 repeat questions, monitor usage weekly, and negotiate a cap or an alert threshold.
 Ask for the overage rate before the pilot, not after.
 
-## Further reading
+## Sources and further reading
 
 - [Enterprise RAG solutions for knowledge management](/insights/enterprise-rag-solutions)
 - [The RAG Permission Test: Four Personas, One Leak](/insights/rag-permission-test)
@@ -381,10 +383,10 @@ Ask for the overage rate before the pilot, not after.
 ## The short version
 
 RAG pricing is five meters: access, ingestion, retrieval, generation, and delivery.
-Public list prices are anchors, not quotes. The seat is not the cost, and the query
-is not the value. Compare three-year total cost per verified answer, ask for three
-quotes at three volumes, and put permissions, implementation, and exit in the same
-budget.
+Public list prices are anchors, not quotes. The seat price understates the cost,
+and the query count understates the value. Compare three-year total cost per
+verified answer, ask for three quotes at three volumes, and put permissions,
+implementation, and exit in the same budget.
 
 If you want the cost model and the permission test applied to your own deployment,
 the [AI Proof Audit](/services/ai-proof-audit) is the two-week version. If you

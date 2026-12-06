@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import { BlogPostCard } from "@/components/ui/blog-post-card";
+import { InlineCapture } from "@/components/blog";
 import { SlideUp, StaggerContainer, StaggerItem } from "@/components/motion";
 import { getPublishedInsights } from "@/content/insights";
 import { buildMetadata } from "@/lib/seo";
@@ -9,7 +10,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = buildMetadata({
   title: "Insights",
   description:
-    "Sharp opinions on RAG, evals, and agents — mostly after we ship them.",
+    "Technical notes on RAG, evals, and agents, written after we ship them.",
   path: "/insights",
 });
 
@@ -23,8 +24,8 @@ export default async function InsightsPage() {
           Engineering notes from production ML.
         </h1>
         <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-          No listicles. No half-baked takes. Just things we learned building
-          retrievers, agents, and eval harnesses for real clients.
+          Notes from building retrievers, agents, and eval harnesses for
+          clients, including the parts that failed.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           <span>{String(insights.length).padStart(2, "0")} dispatches</span>
@@ -51,6 +52,11 @@ export default async function InsightsPage() {
           </StaggerItem>
         ))}
       </StaggerContainer>
+
+      {/* The list is the proof; the kit is the next step. Readers who reach the
+          bottom of the index are the ones most likely to run a test on their
+          own system, so the ask sits after the value rather than above it. */}
+      <InlineCapture variant="rag" />
     </Container>
   );
 }

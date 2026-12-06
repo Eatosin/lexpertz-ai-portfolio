@@ -85,6 +85,41 @@ npx skills add coreyhaines31/marketingskills -a opencode -y --copy \
 - `skills-lock.json` records the source and content hash of each installed skill — commit it. Re-run the command after a fresh clone; nothing in CI needs these skills.
 - Do **not** commit `.agents/skills/` (third-party, ~2 MB). The one file that is ours is `.agents/product-marketing.md`, the positioning context every marketing skill reads first. Keep it current with `/product-marketing`.
 
+### Humanizer (third-party, committed because it is a single file)
+
+[`blader/humanizer`](https://github.com/blader/humanizer) (v4.0.0, MIT) is one
+`SKILL.md`. It is committed at `skills/humanizer/SKILL.md` and aliased into
+`.dsh/skills/humanizer`, so both harnesses load it and `/humanizer` works in
+DSH. Unlike the blog suite it has no repo-relative scripts, so a fresh clone
+needs no install step.
+
+The pre-publish gate is dependency-free:
+
+```bash
+npm run check:humanize        # posts: fail on strong AI tells
+npm run check:humanize:site   # site copy: same rules
+```
+
+Run the skill for the edit, the scanner for the floor. CI runs both scans in
+the `prose` job; the publish checklist in `docs/process/blog-pipeline.md`
+requires them before a post ships.
+
+### Modern Web Guidance (third-party, fetched not committed)
+
+[`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) is one skill: `SKILL.md`, 211 guides, and a CLI that answers `search`, `retrieve`, and `legacy-scan`. Agents consult it before writing UI, CSS, or client-side JS so they reach for `<dialog>`, popover, container queries, `:user-invalid`, and fetch priority instead of legacy equivalents.
+
+```bash
+bash .dsh/bin/fetch-modern-web-guidance.sh        # install, pinned + SHA-256 verified
+bash .dsh/bin/mwg search "animate dialog modal"
+bash .dsh/bin/mwg retrieve dialog,css
+bash .dsh/bin/mwg legacy-scan src --json
+```
+
+- Installed to `.opencode/vendor/modern-web-guidance/` (gitignored) and aliased to `.dsh/skills/modern-web-guidance`; `.opencode/vendor/modern-web-guidance/skills` is listed in `opencode.json` so OpenCode sees it too.
+- Call `bash .dsh/bin/mwg`, not the skill body's `npx modern-web-guidance@latest`: `~/.npm` is read-only here, and the pinned corpus keeps the guides aligned with the scan rules.
+- `legacy-scan` covers ~20% of the corpus (52 deterministic rules). An empty scan means no *deterministic* legacy pattern, never a clean bill of health — use `search` for the rest.
+- Updating: bump `VERSION` and `SHA256` in the fetch script together, re-run with `--force`, then re-check `npm run build`.
+
 ### Why no plugin
 
 The upstream ECC distribution ships `plugins/` and `tools/`. Neither is installed:

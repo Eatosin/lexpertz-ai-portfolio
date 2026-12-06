@@ -11,9 +11,9 @@ import { getPublishedInsights } from "@/content/insights";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Lexpertz AI — proof-first AI systems for RAG, agents, and audit",
+  title: "Lexpertz AI: AI systems that can prove what they did",
   description:
-    "Enterprise RAG pipelines, agentic workflows, and AI assurance that can show what the system did. Built by a physicist who ships.",
+    "Evidence-gated RAG, agent authority, and audit-ready evaluation for regulated, document-heavy work. Built by a physicist who ships.",
   path: "/",
   absolute: true,
 });

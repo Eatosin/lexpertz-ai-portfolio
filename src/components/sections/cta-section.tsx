@@ -28,14 +28,14 @@ export function CTASection() {
           </StaggerItem>
           <StaggerItem>
             <h2 className="heading-section lg:text-5xl">
-              Let&apos;s Architect Your Intelligence.
+              Let&apos;s make your AI provable.
             </h2>
           </StaggerItem>
           <StaggerItem>
             <p className="max-w-2xl text-lg text-muted-foreground">
-              Ready to move beyond basic automation? Whether you need an
-              Enterprise RAG pipeline, a self-healing agentic workflow, or a
-              specialized AI System — I&apos;m ready to engineer the solution.
+              If your AI system is heading into review, or a pilot needs to survive
+              one, start with the audit. Two weeks, one system, and a ranked list
+              of what an independent reviewer would question.
             </p>
           </StaggerItem>
           <StaggerItem>
@@ -58,6 +58,21 @@ export function CTASection() {
                 </Link>
               </Button>
             </div>
+          </StaggerItem>
+          <StaggerItem>
+            <p className="text-sm text-muted-foreground">
+              Not ready for a call?{" "}
+              <Link
+                href="/resources/rag-permission-test-kit"
+                className="text-brand-cyan underline underline-offset-4"
+                onClick={() =>
+                  trackCTA("closing_cta_kit", "/resources/rag-permission-test-kit")
+                }
+              >
+                Run the free RAG permission test
+              </Link>{" "}
+              on your own system.
+            </p>
           </StaggerItem>
         </StaggerContainer>
 

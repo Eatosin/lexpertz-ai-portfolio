@@ -134,7 +134,7 @@ export async function POST(request: Request) {
     from,
     to: [to],
     reply_to: email,
-    subject: `New kit request: ${name}${company ? ` — ${company}` : ""}`,
+    subject: `New kit request: ${name}${company ? ` (${company})` : ""}`,
     text: [
       "New RAG Permission Test Kit request",
       "",
@@ -167,7 +167,7 @@ export async function POST(request: Request) {
       "If you want the gap list applied to your own deployment, the two-week",
       `AI Proof Audit is here: ${baseUrl}/services/ai-proof-audit`,
       "",
-      "— Owadokun",
+      "Owadokun",
       "Lexpertz AI",
     ].join("\n"),
   });

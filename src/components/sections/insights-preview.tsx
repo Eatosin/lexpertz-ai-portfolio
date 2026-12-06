@@ -38,12 +38,11 @@ export function InsightsPreview({ insights }: { insights: InsightSurface[] }) {
               Field Notes
             </Badge>
             <h2 className="heading-section">
-              Architecture decisions, physics-informed MLOps, and agentic
-              patterns.
+              How the systems work, and where they broke.
             </h2>
             <p className="max-w-xl text-lg text-muted-foreground">
-              Deep technical writing on what I build and why — no listicles,
-              no half-baked takes.
+              What I build, why it works, and the tests that catch it when it
+              doesn&apos;t.
             </p>
           </div>
           <Button

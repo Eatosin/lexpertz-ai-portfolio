@@ -48,6 +48,28 @@ jobs:
       - name: Run Linter
         run: npm run lint
 
+  prose:
+    name: Prose Humanizer Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # No install needed: the scanner is dependency-free. It fails on the
+      # structural AI tells the /humanizer skill removes, so a post cannot
+      # reach main with the template still visible.
+      - name: Scan insight posts
+        run: node .dsh/bin/humanize-scan.mjs --strict
+
+      - name: Scan site copy
+        run: node .dsh/bin/humanize-scan.mjs --site --strict
+
   links:
     name: Map & Docs Links
     runs-on: ubuntu-latest

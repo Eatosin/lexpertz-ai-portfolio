@@ -29,6 +29,7 @@ if (typeof window !== "undefined") {
 
 export interface CinematicHeroProps extends React.HTMLAttributes<HTMLDivElement> {
   brandName?: string;
+  badge?: string;
   tagline1?: string;
   tagline2?: string;
   cardHeading?: string;
@@ -43,23 +44,24 @@ export interface CinematicHeroProps extends React.HTMLAttributes<HTMLDivElement>
 
 export function CinematicHero({
   brandName = "Lexpertz",
-  tagline1 = "We architect AI systems that",
-  tagline2 = "reason, act, and self-correct.",
-  cardHeading = "RAG pipelines, deployed.",
+  badge = "Enterprise AI, deployed and audited",
+  tagline1 = "We build AI systems that",
+  tagline2 = "can show their work.",
+  cardHeading = "RAG pipelines that cite their sources.",
   cardDescription = (
     <>
       <span className="font-semibold text-white">Lexpertz</span> designs
-      enterprise-grade RAG and edge AI systems that turn proprietary data into
-      decisions your teams can trust — observable, auditable, and
-      production-ready.
+      enterprise RAG and edge AI systems that turn proprietary data into
+      answers your team can check: line-level citations, action logs, and the
+      tests that keep them working.
     </>
   ),
   ctaHeading = "Ship AI that holds up in production.",
   ctaDescription =
-    "Book a 30-minute architecture review. We'll audit your data layer, identify the highest-ROI AI surface, and leave you with a concrete plan.",
-  primaryCtaLabel = "Start Automation",
-  primaryCtaHref = "/contact",
-  secondaryCtaLabel = "View Solutions",
+    "Book a 30-minute architecture review. We will look at your data layer, find the AI surface worth building first, and leave you with a plan you can hand to engineering.",
+  primaryCtaLabel = "Start with an audit",
+  primaryCtaHref = "/services/ai-proof-audit",
+  secondaryCtaLabel = "See the work",
   secondaryCtaHref = "/case-studies",
   className,
   ...props
@@ -215,10 +217,10 @@ export function CinematicHero({
       <div className="bg-grid-theme absolute inset-0 z-0 pointer-events-none opacity-50" aria-hidden="true" />
 
       {/* BACKGROUND LAYER: intro text */}
-      <div className="hero-text-wrapper absolute z-10 flex w-screen flex-col items-center justify-center px-4 text-center will-change-transform">
-        <h1 className="text-balance text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+      <div className="hero-text-wrapper absolute left-0 z-10 flex w-screen flex-col items-center justify-center px-4 text-center will-change-transform">
+        <h1 className="max-w-full break-words text-balance text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
           <span className="hero-badge mb-6 block">
-            <Badge variant="brand">Enterprise AI That Ships — Not Just Demos</Badge>
+            <Badge variant="brand">{badge}</Badge>
           </span>
           <span className="text-track gsap-reveal block text-3d-matte">{tagline1}</span>
           <span className="text-days gsap-reveal block text-silver-matte">{tagline2}</span>
@@ -230,7 +232,7 @@ export function CinematicHero({
 
       {/* FOREGROUND LAYER 2: CTA stage. Sits above the card (z-20) so the
           pullback reveals it instead of hiding it behind an opaque panel. */}
-      <div className="cta-wrapper gsap-reveal pointer-events-auto absolute z-30 flex w-screen flex-col items-center justify-center px-4 text-center will-change-transform">
+      <div className="cta-wrapper gsap-reveal pointer-events-auto absolute left-0 z-30 flex w-screen flex-col items-center justify-center px-4 text-center will-change-transform">
         <h2 className="mb-6 text-3xl font-bold tracking-tight text-silver-matte sm:text-4xl md:text-6xl">
           {ctaHeading}
         </h2>

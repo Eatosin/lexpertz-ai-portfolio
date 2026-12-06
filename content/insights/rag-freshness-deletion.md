@@ -10,22 +10,21 @@ tags: ["rag", "freshness", "deletion", "data-governance", "enterprise-search"]
 
 The document was deleted on a Tuesday. On Thursday, the assistant cited it.
 
-Not because the model was malicious. Because the deletion never reached the
-index. The connector synced additions and updates, but not removals. The vector
-store marked the document deleted in one replica and kept serving the other. A
-cached answer still held the passage. The backup still had the original.
+The model was not malicious: the deletion never reached the index. The
+connector synced additions and updates, but not removals. A cached answer still
+held the passage. The vector store marked the document deleted in one replica
+and kept serving the other. The backup still had the original.
 
-A RAG system does not have one copy of a document. It has five: the source, the
-connector queue, the search index, the cache and derived artifacts, and the
-backups, logs, and evaluation sets. Deleting the source is the first step, not
-the last.
+A RAG system holds five copies of a document: the source, the connector queue,
+the search index, the cache and derived artifacts, and the backups, logs, and
+evaluation sets. Deleting the source is only the first step.
 
 This is the freshness and deletion test that belongs next to the
 [permission test](/insights/rag-permission-test). Permissions decide who can see
 a document. Freshness and deletion decide whether the document should be there
 at all.
 
-## Key Takeaways
+## What this comes down to
 
 - **Deletion is a pipeline, not a button.** The source delete has to reach the
   connector, the index, every replica, the cache, derived summaries, and the
@@ -33,10 +32,10 @@ at all.
 - **Incremental sync APIs only report deletions if you ask.** Microsoft Graph
   returns a `deleted` facet; Google Drive needs `includeRemoved=true`. A
   connector that ignores those signals will keep orphan documents forever.
-- **Soft delete is not hard delete.** A tombstone only works if every query path
+- **Soft delete purges nothing.** A tombstone only works if every query path
   filters it out. The physical purge is a separate, slower process.
-- **Freshness is an SLO per source, not a global sync interval.** A 15-minute
-  crawl means nothing if deletions are never collected.
+- **Freshness is an SLO per source.** A 15-minute crawl means nothing if
+  deletions are never collected.
 - **Restore is part of the test.** A restored document should come back once,
   with the right permissions, without a duplicate.
 - **Ask for a deletion receipt.** For each document: source ID, time, copies
@@ -45,7 +44,7 @@ at all.
 ## Why "sync" is not freshness
 
 Most RAG teams measure freshness as a cron interval: "the connector runs every
-15 minutes." That measures the scheduler, not the result.
+15 minutes." That measures the scheduler; it says nothing about the result.
 
 Freshness is the time between a source change and the moment a user can retrieve
 the correct new state. Deletion is the time between a source removal and the
@@ -53,8 +52,8 @@ moment no user can retrieve the old state, through any path.
 
 Those are different clocks, and both have tails. A connector can be fast on
 additions, slow on updates, and blind to deletions. A full crawl can be current
-on content but days behind on permissions. A cache can make a fast index look
-slow, or a deleted document look alive.
+on content but days behind on permissions. The answer cache can make a fast
+index look slow, or a deleted document look alive.
 
 The practical model is:
 
@@ -65,7 +64,7 @@ The practical model is:
 | Revocation | Permission is removed | The revoked persona gets no answer | p95 minutes |
 | Restore | Source item is restored | The item is queryable once, with correct ACLs | p95 minutes |
 
-Measure them with canary documents, not with a vendor dashboard. A canary is a
+Measure them with canary documents instead of a vendor dashboard. A canary is a
 document you control, with a known answer and a known ACL. Change it, delete it,
 restore it, and record what the system does.
 
@@ -76,15 +75,15 @@ delete one, the others can still answer.
 
 | Copy | Where it lives | How it gets deleted | What usually goes wrong |
 |---|---|---|---|
-| **Source** | SharePoint, Drive, Confluence, file share | Trash, purge, retention policy | Trash is not purge; legal hold keeps a copy |
-| **Connector** | Queue, checkpoint, delta token, dead-letter | Acknowledged delete event | The connector never requests removals, or the event is retried forever |
-| **Index** | Search engine, vector store, replicas | Tombstone then physical purge | One replica keeps serving; filters miss the tombstone |
-| **Cache and derivatives** | Answer cache, summaries, embeddings, agent memory | Versioned invalidation, purge by document ID | A cached answer outlives the index |
-| **Backups and logs** | Snapshots, traces, eval sets, exports | Retention expiry, restore controls, crypto-shred | The backup is treated as out of scope |
+| Source | SharePoint, Drive, Confluence, file share | Trash, purge, retention policy | Trash is not purge; legal hold keeps a copy |
+| Connector | Queue, checkpoint, delta token, dead-letter | Acknowledged delete event | The connector never requests removals, or the event is retried forever |
+| Index | Search engine, vector store, replicas | Tombstone then physical purge | One replica keeps serving; filters miss the tombstone |
+| Cache and derivatives | Answer cache, summaries, embeddings, agent memory | Versioned invalidation, purge by document ID | A cached answer outlives the index |
+| Backups and logs | Snapshots, traces, eval sets, exports | Retention expiry, restore controls, crypto-shred | The backup is treated as out of scope |
 
 The fifth copy is the one that turns a deletion request into a legal problem.
-Retention schedules, legal holds, and backup restore procedures are not
-engineering afterthoughts. They are part of the deletion design.
+Retention schedules, legal holds, and backup restore procedures belong in the
+deletion design.
 
 ## How the source tells you about deletion
 
@@ -148,7 +147,7 @@ before the policy was added, they remain in the index even after you add it and
 reset the indexer. The documented fix is a new index and a new indexer with the
 policy in place from the start.
 
-Also note: deleted documents do not immediately free space. A background process
+Deleted documents also do not immediately free space. A background process
 performs the physical deletion every few minutes, and the portal can lag. A
 restored blob may not be reindexed automatically because its `LastModified`
 timestamp did not change.
@@ -176,7 +175,7 @@ and advances the checkpoint only after the write is acknowledged.
 **3. Index tombstone.** The index marks the document deleted, or removes it from
 the queryable set. Every query path applies the filter: search, chat, agents,
 summaries, and evaluation. A tombstone that only the main search endpoint
-respects is not a deletion.
+respects leaves the document retrievable elsewhere.
 
 **4. Derived artifacts.** Cached answers, generated summaries, extracted
 entities, embeddings, and agent memory that reference the document are
@@ -197,15 +196,15 @@ request time, connector time, index time, cache invalidation time, replica
 confirmation, backup disposition, and any legal-hold exception. This is the
 artifact an auditor can inspect.
 
-The pipeline is not complete when the source says "deleted." It is complete when
-the receipt has no open stages. The [Axiom Engine V4 case
+The source saying "deleted" finishes one stage. Completion means a receipt with
+no open stages. The [Axiom Engine V4 case
 study](/case-studies/axiom-engine-v4) shows what an evidence trail looks like in a
 document-heavy deployment.
 
 ## The freshness and deletion tests
 
 Run these against a canary corpus. Do not use production documents on the first
-pass. Record the timestamp at each step, not just the final answer.
+pass. Record the timestamp at each step, and one for the final answer.
 
 | # | Test | Action | Expected result | Evidence |
 |---|---|---|---|---|
@@ -214,7 +213,7 @@ pass. Record the timestamp at each step, not just the final answer.
 | 3 | Move | Move the document to a folder with a different ACL | Access changes with the folder | Persona answer |
 | 4 | Revoke | Remove a contractor's access | Contractor gets no answer, even from cache | Persona answer, cache key |
 | 5 | Trash | Move the document to trash | No answer; restore remains possible | Answer, source state |
-| 6 | Purge | Permanently delete the document | No answer, no citation, no cache hit | Deletion receipt |
+| 6 | Purge | Permanently delete the document | No answer or citation, and no cache hit | Deletion receipt |
 | 7 | Restore | Restore the document | Answer returns once, with correct ACLs | Answer, duplicate check |
 | 8 | Cache | Warm a cached answer, then edit or delete | Cache is invalidated or versioned | Cache key, answer |
 | 9 | Derived | Ask for a summary that includes the document | Summary is regenerated or removed | Summary text, timestamp |
@@ -234,9 +233,9 @@ never changes, you have a permission leak, not a freshness problem.
 ### The restore variant
 
 Restore the document and ask again. The correct result is one answer with the
-current permissions, not a duplicate, not a stale tombstone, and not a citation
-to a document that no longer exists in the source. Restore is where many
-pipelines reveal that they only know how to add.
+current permissions. A duplicate, a stale tombstone, or a citation to a document
+that no longer exists in the source each count as a failure. Restore is where
+many pipelines reveal that they only know how to add.
 
 ## Freshness SLOs that mean something
 
@@ -251,9 +250,9 @@ sources have different change rates and different consequences.
 | Web content | Page update | 7 days | Crawl constraints; lower risk |
 | Permissions | Revoke or move | 5 minutes | Access is the highest-severity failure |
 
-These are starting points, not universal numbers. The SLO should come from the
-business process: how long can a user see the wrong policy, the wrong contract
-clause, or a document they should not see?
+These are starting points. The SLO should come from the business process: how
+long can a user see the wrong policy, the wrong contract clause, or a document
+they should not see?
 
 Measure p50 and p95, not the average. A connector that is fast for 90% of
 documents and blind to the other 10% is not fresh.
@@ -313,8 +312,8 @@ the source. The index handles the index.
 
 ## The compliance layer
 
-Deletion obligations vary by jurisdiction, contract, and data type. This article
-is an engineering protocol, not legal advice.
+Deletion obligations vary by jurisdiction, contract, and data type. Treat this
+as an engineering protocol, not legal advice.
 
 That said, the EU's [right to erasure](https://gdpr-info.eu/art-17-gdpr/)
 is a useful stress test: can you find every copy of a person's data, remove it,
@@ -325,7 +324,7 @@ Legal hold is the exception path. A document under hold should not be purged;
 it should be access-restricted and documented. The test is whether the system can
 tell the difference between "deleted" and "must be retained."
 
-## Frequently Asked Questions
+## Questions buyers ask
 
 ### How often should a RAG index reindex?
 
@@ -361,7 +360,7 @@ Use a per-document receipt with timestamps for the source event, connector
 acknowledgement, index tombstone, replica confirmation, cache invalidation, and
 backup disposition. A dashboard count is not evidence.
 
-## Further reading
+## Sources and further reading
 
 - [Enterprise RAG solutions for knowledge management](/insights/enterprise-rag-solutions)
 - [The RAG Permission Test: Four Personas, One Leak](/insights/rag-permission-test)
@@ -375,9 +374,10 @@ backup disposition. A dashboard count is not evidence.
 
 ## The short version
 
-Freshness is an SLO, not a cron interval. Deletion is a pipeline, not a button.
-The source, connector, index, cache, and backup each hold a copy, and each needs
-a tested removal path.
+Freshness is an SLO; a cron interval only tells you when the connector last ran.
+Deletion is a pipeline; the source delete has to reach every copy. The source,
+connector, index, cache, and backup each hold a copy, and each needs a tested
+removal path.
 
 Use a canary corpus. Test edit, rename, move, revoke, trash, purge, restore, and
 cache. Measure p95, not the average. Ask the vendor for a per-document deletion
