@@ -21,6 +21,14 @@ decision. The market separates into layers that buyers keep conflating. The shor
 names the platforms worth a pilot inside each layer, and the tests at the end separate a
 demo from a system.
 
+## The short answer
+
+The best RAG solution for enterprise knowledge management depends on the layer you are
+buying. A Microsoft-heavy organization should start with Microsoft Copilot. A fragmented
+SaaS estate should test Glean or Onyx. A regulated estate should test Cohere North,
+Vectara, or Sinequa. A team that wants to own the pipeline should start with Azure AI
+Search, Agent Search, or Onyx.
+
 ## In brief
 
 - "RAG platform" describes at least three products: a finished knowledge assistant, a

@@ -26,6 +26,7 @@ Next.js 16 marketing site for Lexpertz AI (live at `lexpertzai.cc`): the app in 
 | reach for a web platform API (dialog, popover, container queries, forms, CWV) | `bash .dsh/bin/mwg search "<topic>"` first — Modern Web Guidance, then [component-library](map/objects/component-library/CONTEXT.md) |
 | harness, skills, commands | [map/objects/agent-tooling/CONTEXT.md](map/objects/agent-tooling/CONTEXT.md), then [.dsh/README.md](.dsh/README.md) for DSH or [development](docs/process/development.md) for OpenCode |
 | run or verify the build | [map/processes/dev-and-build.md](map/processes/dev-and-build.md) |
+| analyze Google Search Console data | [gsc-analysis](docs/process/gsc-analysis.md) |
 
 ## Commands
 
@@ -39,6 +40,7 @@ Next.js 16 marketing site for Lexpertz AI (live at `lexpertzai.cc`): the app in 
 | Check map links | `python -I map/_tools/links.py` |
 | Humanize scan (posts) | `npm run check:humanize` |
 | Humanize scan (site copy) | `npm run check:humanize:site` |
+| GSC report | `npm run gsc:report -- path/to/export.zip` |
 | Sync the map after a change | `/map-update` |
 
 No test framework is installed: `npm test` fails. There is no `tsc --noEmit` path.

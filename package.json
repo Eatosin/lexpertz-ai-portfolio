@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint .",
     "check:humanize": "node .dsh/bin/humanize-scan.mjs --strict",
-    "check:humanize:site": "node .dsh/bin/humanize-scan.mjs --site --strict"
+    "check:humanize:site": "node .dsh/bin/humanize-scan.mjs --site --strict",
+    "gsc:report": "python3 .dsh/bin/gsc-report.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

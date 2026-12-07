@@ -66,3 +66,7 @@ Thumbs.db
 
 # Local verification artifacts (screenshots, Chrome profiles)
 .tmp/
+
+# Python bytecode
+__pycache__/
+*.pyc
