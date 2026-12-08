@@ -33,7 +33,9 @@ export async function generateMetadata({
   const url = `${siteConfig.url}/insights/${post.slug}`;
 
   return {
-    title: post.title,
+    // Article titles already carry the target query; the layout template would
+    // push the longest ones past Bing's 70-character limit.
+    title: { absolute: post.title },
     description: post.summary,
     authors: [{ name: post.author }],
     keywords: post.tags,

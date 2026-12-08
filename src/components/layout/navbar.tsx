@@ -59,7 +59,7 @@ export function Navbar() {
         >
           <Image
             src={siteConfig.logoMark}
-            alt=""
+            alt={`${siteConfig.name} logo`}
             width={283}
             height={232}
             priority

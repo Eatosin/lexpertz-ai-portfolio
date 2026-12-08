@@ -128,7 +128,7 @@ const AnimatedRoadmap = React.forwardRef<HTMLDivElement, AnimatedRoadmapProps>(
         >
           <Image
             src={mapImageSrc}
-            alt=""
+            alt="Engagement roadmap map"
             fill
             sizes="(min-width: 768px) 896px, 100vw"
             className="object-contain"

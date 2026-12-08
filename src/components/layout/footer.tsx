@@ -56,7 +56,7 @@ export function Footer() {
             >
               <Image
                 src={siteConfig.logoLockupInverse}
-                alt=""
+                alt={`${siteConfig.name} logo`}
                 width={518}
                 height={120}
                 unoptimized

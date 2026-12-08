@@ -34,6 +34,7 @@ export async function generateMetadata({
     publishedTime: study.publishedAt,
     authors: [siteConfig.founderName],
     tags: study.tags,
+    absolute: true,
   });
 }
 

@@ -126,7 +126,7 @@ const BlogPostCard = React.forwardRef<HTMLAnchorElement, BlogPostCardProps>(
           <div className="relative aspect-[1200/630] w-full shrink-0 overflow-hidden border-b border-border bg-background">
             <Image
               src={imageUrl}
-              alt=""
+              alt={`${title} cover`}
               fill
               sizes={
                 isFeatured
