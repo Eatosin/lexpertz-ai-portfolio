@@ -255,6 +255,7 @@ a vendor can fail before a contract.
 - [Enterprise RAG solutions for knowledge management](/insights/enterprise-rag-solutions)
 - [Enterprise RAG pricing](/insights/enterprise-rag-pricing)
 - [RAG freshness and deletion](/insights/rag-freshness-deletion)
+- [The 60-question RAG pilot scorecard](/insights/rag-pilot-scorecard)
 - [Three identities in every call](/insights/ai-agent-identity-security)
 
 ## The short answer

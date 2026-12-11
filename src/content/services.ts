@@ -8,7 +8,7 @@ import type { ServiceSurface } from "./types";
 export const services: ServiceSurface[] = [
   {
     slug: "ai-proof-audit",
-    relatedInsights: ["enterprise-ai-benefits", "enterprise-rag-pricing", "rag-permission-test"],
+    relatedInsights: ["enterprise-ai-benefits", "rag-permission-test", "rag-freshness-deletion"],
     title: "AI Proof Audit",
     tagline: "Two weeks to find out what your AI cannot prove.",
     summary:

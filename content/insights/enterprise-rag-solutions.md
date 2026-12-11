@@ -303,6 +303,9 @@ documents the system already indexes; that tests retrieval against its own conte
 score the unanswerable questions first, because abstention is where most products reveal
 whether they are a search engine with a chat wrapper or a grounded system.
 
+For the full version, with a plain answer and a 0 to 2 scoring rule for each question, use
+[The 60-Question RAG Pilot Scorecard](/insights/rag-pilot-scorecard).
+
 If you want the harness we use for this, it is the same one behind [Evidence-Gated
 RAG](/services/evidence-gated-rag): hybrid retrieval, line-level citations, and a
 faithfulness gate that blocks answers below threshold. The [Axiom Engine V4 case
