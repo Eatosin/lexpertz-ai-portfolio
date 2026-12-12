@@ -35,7 +35,7 @@ The output is deliberately boring: a ranked list, each item with an owner and a 
   },
   {
     slug: "evidence-gated-rag",
-    relatedInsights: ["enterprise-rag-solutions", "rag-freshness-deletion", "rag-permission-test"],
+    relatedInsights: ["enterprise-rag-solutions", "build-vs-buy-rag", "rag-permission-test"],
     title: "Evidence-Gated RAG",
     tagline: "Retrieval that cites, and refuses when it cannot.",
     summary:

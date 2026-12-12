@@ -229,6 +229,8 @@ tests. If only the vendor owns the score, it is a sales document.
   the runnable corpus and scoring sheet for the permission section.
 - [Enterprise RAG pricing](/insights/enterprise-rag-pricing) covers the cost
   model behind questions 43 and 59.
+- [Build vs buy enterprise RAG](/insights/build-vs-buy-rag) covers the ownership
+  decision behind the pilot.
 
 ## The decision
 

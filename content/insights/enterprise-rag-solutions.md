@@ -438,7 +438,9 @@ above. A vendor that cannot answer those questions in writing has not earned the
 Buy when your sources are standard, your team is small, and time to value matters. Build
 on a retrieval platform when your corpus or UX is unusual but you still want managed
 infrastructure. Go fully self-hosted when data residency or air-gap requirements rule out
-the managed options, and budget for the operations that come with it.
+the managed options, and budget for the operations that come with it. The [build vs buy
+guide](/insights/build-vs-buy-rag) has the decision matrix, cost comparison, and contract
+clauses.
 
 ### How long should a pilot take?
 
